@@ -427,6 +427,17 @@ button:focus-visible, a:focus-visible {
   transition: transform .12s ease, background .15s ease, border-color .15s ease;
 }
 .year-chip:active { transform: translateY(2px); }
+/* Mix-up chip: inline shuffle icon + label. */
+.year-chip--mix {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.year-chip--mix svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
 .year-chip--selected {
   background: var(--coral);
   border-color: var(--coral-deep);

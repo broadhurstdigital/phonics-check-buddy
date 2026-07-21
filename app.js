@@ -13,6 +13,7 @@
 
   var DATA = window.PCB_DATA || { years: [], papers: {} };
   var YEAR_KEY = 'pcb_year_v1';
+  var MIX_YEAR = 'mix';   // special "Mix-up paper" — randomised across all years
   var DEFAULT_YEAR = (DATA.years && DATA.years[0]) || '2026';
 
   function paperFor(year) {
@@ -22,7 +23,7 @@
   function loadYear() {
     try {
       var y = localStorage.getItem(YEAR_KEY);
-      if (y && DATA.papers && DATA.papers[y]) return y;
+      if (y && (y === MIX_YEAR || (DATA.papers && DATA.papers[y]))) return y;
     } catch (e) {}
     return DEFAULT_YEAR;
   }
@@ -221,6 +222,9 @@
   // Ink sun glyph — for the yellow practice lead-chip.
   var ICON_SUN_INK =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#22254B"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2" stroke="#22254B" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  // Shuffle glyph — the Mix-up (randomised paper) chip.
+  var ICON_SHUFFLE =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22254B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>';
   // Line clock — empty-history state.
   var ICON_CLOCK =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#22254B" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="#22254B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -433,6 +437,26 @@
       return chip;
     }
 
+    function makeMixChip() {
+      var chip = document.createElement('button');
+      var selected = (App.year === MIX_YEAR);
+      chip.className = 'year-chip year-chip--mix' + (selected ? ' year-chip--selected' : '');
+      chip.type = 'button';
+      chip.innerHTML = ICON_SHUFFLE + '<span>Mix-up</span>';
+      chip.setAttribute('aria-pressed', String(selected));
+      chip.addEventListener('click', function () {
+        if (App.year === MIX_YEAR) return;
+        App.year = MIX_YEAR;
+        saveYear(MIX_YEAR);
+        renderYearChips();
+        updateTestSubLabel();
+      });
+      return chip;
+    }
+
+    // The Mix-up chip renders first, ahead of the newest year.
+    host.appendChild(makeMixChip());
+
     recent.forEach(function (year) { host.appendChild(makeChip(year, false)); });
 
     if (older.length) {
@@ -447,7 +471,8 @@
 
   function updateTestSubLabel() {
     var el = $('#testSubLabel');
-    if (el) el.textContent = '40 words · ' + App.year + ' paper';
+    if (!el) return;
+    el.textContent = App.year === MIX_YEAR ? '40 words · mix-up paper' : ('40 words · ' + App.year + ' paper');
   }
 
   function renderStickers() {
@@ -487,7 +512,7 @@
       var cell = document.createElement('div');
       cell.className = 'sticker-cell';
       cell.innerHTML = buildMonsterSVG(s.b, s.p);
-      if (s.year) cell.title = 'The Big Check · ' + s.year;
+      if (s.year) cell.title = 'The Big Check · ' + (s.year === MIX_YEAR ? 'Mix-up' : s.year);
       // Simple wobble on tap — nothing fancy.
       cell.addEventListener('click', function () {
         cell.classList.remove('sticker-cell--wobble');
@@ -539,7 +564,7 @@
       left.className = 'history-item__main';
       var modeLabel = (isTest ? 'The Big Check' : 'Practice');
       // Older entries have no `year` — render them fine without it.
-      if (h.year) modeLabel += ' · ' + h.year;
+      if (h.year) modeLabel += ' · ' + (h.year === MIX_YEAR ? 'Mix-up' : h.year);
       left.innerHTML = '<div class="history-item__mode">' + modeLabel +
         '</div><div class="history-item__date">' + formatDate(h.date) + '</div>';
       row.appendChild(left);
@@ -570,10 +595,113 @@
     App.hintOpen = false;
   }
 
+  /* ---------------------------------------------------------
+     Mix-up paper — a fresh randomised paper drawn from ALL
+     years' word banks. Pure runtime helper: reads DATA.papers
+     read-only, never mutates it. Returns a paper-shaped object
+     { practice, section1, section2, hints } where every pseudo
+     word carries its own `hint` (captured from its source
+     year), so hint lookups work without knowing the origin year.
+     --------------------------------------------------------- */
+
+  function shuffleInPlace(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // Composition of a list: how many pseudo / real entries it has.
+  function composition(list) {
+    var pseudo = 0, real = 0;
+    (list || []).forEach(function (it) {
+      if (it.type === 'pseudo') pseudo++; else real++;
+    });
+    return { pseudo: pseudo, real: real };
+  }
+
+  // Union of one list (e.g. 'section1') across all years, deduped by word
+  // string. Pseudo entries carry their source year's hint text inline.
+  function unionPool(listKey) {
+    var seen = {};
+    var pseudo = [], real = [];
+    (DATA.years || []).forEach(function (y) {
+      var paper = DATA.papers && DATA.papers[y];
+      if (!paper) return;
+      var hints = paper.hints || {};
+      (paper[listKey] || []).forEach(function (it) {
+        if (seen[it.w]) return;
+        seen[it.w] = true;
+        if (it.type === 'pseudo') {
+          pseudo.push({ w: it.w, type: 'pseudo', hint: hints[it.w] || 'Sound it out phoneme by phoneme.' });
+        } else {
+          real.push({ w: it.w, type: 'real' });
+        }
+      });
+    });
+    return { pseudo: pseudo, real: real };
+  }
+
+  // Draw `n` items from `pool` that haven't been used elsewhere in this run.
+  function drawUnique(pool, n, used) {
+    var out = [];
+    var order = shuffleInPlace(pool.slice());
+    for (var i = 0; i < order.length && out.length < n; i++) {
+      var item = order[i];
+      if (used[item.w]) continue;
+      used[item.w] = true;
+      out.push(item);
+    }
+    return out;
+  }
+
+  function buildMixPaper() {
+    var fallback = paperFor(DATA.years && DATA.years[0]);
+
+    // Target composition mirrors the LATEST real paper (derived, not
+    // hardcoded) so the mix follows the source data if it ever changes.
+    var pC = composition(fallback.practice);
+    var s1C = composition(fallback.section1);
+    var s2C = composition(fallback.section2);
+
+    var practicePool = unionPool('practice');
+    var s1Pool = unionPool('section1');
+    var s2Pool = unionPool('section2');
+
+    // Defensive: if any pool can't supply its required sample (shouldn't
+    // happen with real data), fall back to the latest real paper intact.
+    if (practicePool.pseudo.length < pC.pseudo || practicePool.real.length < pC.real ||
+        s1Pool.pseudo.length < s1C.pseudo || s1Pool.real.length < s1C.real ||
+        s2Pool.pseudo.length < s2C.pseudo || s2Pool.real.length < s2C.real) {
+      return {
+        practice: fallback.practice.slice(),
+        section1: fallback.section1.slice(),
+        section2: fallback.section2.slice(),
+        hints: fallback.hints || {}
+      };
+    }
+
+    var used = {}; // no duplicate word strings across the whole run
+
+    // Practice mirrors the official practice sheet order: real block, then
+    // pseudo block (see 2026 practice: in/at/beg/sum, then ot/vap/osk/ect).
+    var practice = drawUnique(practicePool.real, pC.real, used)
+      .concat(drawUnique(practicePool.pseudo, pC.pseudo, used));
+
+    // Sections mirror official paper order: pseudo block first, then real.
+    var section1 = drawUnique(s1Pool.pseudo, s1C.pseudo, used)
+      .concat(drawUnique(s1Pool.real, s1C.real, used));
+    var section2 = drawUnique(s2Pool.pseudo, s2C.pseudo, used)
+      .concat(drawUnique(s2Pool.real, s2C.real, used));
+
+    return { practice: practice, section1: section1, section2: section2, hints: fallback.hints || {} };
+  }
+
   function startPractice() {
     App.mode = 'practice';
     track('practice_started', { year: App.year });
-    var practice = practiceWords();
+    var practice = App.year === MIX_YEAR ? buildMixPaper().practice : practiceWords();
     App.sections = [practice.slice()];
     App.sectionIndex = 0;
     App.words = practice.slice();
@@ -586,8 +714,15 @@
   function startTest() {
     App.mode = 'test';
     track('check_started', { year: App.year });
-    var s1 = section1Words();
-    var s2 = section2Words();
+    var s1, s2;
+    if (App.year === MIX_YEAR) {
+      var mix = buildMixPaper();
+      s1 = mix.section1;
+      s2 = mix.section2;
+    } else {
+      s1 = section1Words();
+      s2 = section2Words();
+    }
     App.sections = [s1.slice(), s2.slice()];
     App.sectionIndex = 0;
     App.words = s1.slice();
@@ -685,7 +820,9 @@
 
   function hintTextFor(item) {
     if (item.type !== 'pseudo') return REAL_WORD_NOTE;
-    return currentHints()[item.w] || 'Sound it out phoneme by phoneme.';
+    // Mix-up words carry their hint inline (item.hint); single-year words
+    // fall back to the current paper's hints map keyed by word string.
+    return item.hint || currentHints()[item.w] || 'Sound it out phoneme by phoneme.';
   }
 
   $('#hintBtn').addEventListener('click', function () {
@@ -732,7 +869,7 @@
     $('#markCorrectBtn').disabled = true;
     $('#markWrongBtn').disabled = true;
 
-    App.marks.push({ word: item.w, type: item.type, correct: isCorrect, section: App.sectionIndex });
+    App.marks.push({ word: item.w, type: item.type, correct: isCorrect, section: App.sectionIndex, hint: item.hint });
 
     var card = $('#wordCard');
     if (isCorrect) {
@@ -1100,7 +1237,7 @@
     catch (e) { return; }
 
     var year = params.get('year');
-    if (year && DATA.papers && DATA.papers[year]) {
+    if (year && (year === MIX_YEAR || (DATA.papers && DATA.papers[year]))) {
       App.year = year;
       saveYear(year);
       renderYearChips();
