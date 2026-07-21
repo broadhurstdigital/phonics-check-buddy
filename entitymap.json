@@ -1,0 +1,157 @@
+{
+  "version": "1.0",
+  "spec": "https://entitymap.org/v1.0",
+  "generatedAt": "2026-07-21",
+  "site": {
+    "name": "Phonics Check Buddy",
+    "url": "https://phonicsscreening.co.uk/",
+    "description": "Free, unofficial interactive practice for the UK Year 1 phonics screening check, using the official 2022–2026 papers. Nothing is paywalled."
+  },
+  "entities": [
+    {
+      "entityId": "phonics-screening-check",
+      "@type": "Thing",
+      "name": "Phonics screening check",
+      "description": "A statutory assessment of phonic decoding taken by children in Year 1 in England each June, in which the child reads 40 words aloud (20 real words and 20 pseudo/‘alien’ words) one-to-one with a teacher.",
+      "sameAs": [],
+      "relations": [
+        { "predicate": "assesses", "target": "phonics" },
+        { "predicate": "administeredIn", "target": "year-1" },
+        { "predicate": "partOf", "target": "key-stage-1" },
+        { "predicate": "publishedBy", "target": "department-for-education" },
+        { "predicate": "uses", "target": "pseudo-word" },
+        { "predicate": "practisedWith", "target": "phonics-check-buddy" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "psc-definition",
+          "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-guide.html",
+          "text": "The phonics screening check is a short, one-to-one activity that almost every child in Year 1 in England does each June."
+        },
+        {
+          "chunkId": "psc-pass-mark",
+          "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-pass-mark.html",
+          "text": "The “expected standard” in the phonics screening check has been 32 out of 40 in every year the check has run."
+        }
+      ]
+    },
+    {
+      "entityId": "phonics",
+      "@type": "Thing",
+      "name": "Phonics",
+      "description": "A method of teaching reading and writing by relating letters to the sounds they represent, and blending those sounds into words (decoding).",
+      "sameAs": ["https://www.wikidata.org/wiki/Q1364762"],
+      "relations": [
+        { "predicate": "taughtIn", "target": "key-stage-1" },
+        { "predicate": "assessedBy", "target": "phonics-screening-check" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "phonics-decoding",
+          "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-word-lists.html",
+          "text": "A child can’t have memorised “splace”, so the only way to read it is to use phonics: break it into its sounds and blend them."
+        }
+      ]
+    },
+    {
+      "entityId": "year-1",
+      "@type": "Thing",
+      "name": "Year 1",
+      "description": "The educational year group in England for children who are mostly aged five to six; the year in which the phonics screening check is first taken.",
+      "sameAs": ["https://www.wikidata.org/wiki/Q6580633"],
+      "relations": [
+        { "predicate": "partOf", "target": "key-stage-1" },
+        { "predicate": "hosts", "target": "phonics-screening-check" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "year1-when",
+          "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-guide.html",
+          "text": "It’s taken by children in Year 1, usually aged five or six, during a set week in June each year."
+        }
+      ]
+    },
+    {
+      "entityId": "key-stage-1",
+      "@type": "Thing",
+      "name": "Key Stage 1",
+      "description": "The stage of the National Curriculum in England covering Years 1 and 2 (ages five to seven).",
+      "sameAs": ["https://www.wikidata.org/wiki/Q9423006"],
+      "relations": [
+        { "predicate": "includes", "target": "year-1" },
+        { "predicate": "includes", "target": "phonics-screening-check" }
+      ],
+      "hasChunks": []
+    },
+    {
+      "entityId": "department-for-education",
+      "@type": "Organization",
+      "name": "Department for Education",
+      "description": "The United Kingdom government ministerial department responsible for education in England, which publishes the phonics screening check materials each year.",
+      "sameAs": ["https://www.wikidata.org/wiki/Q2612019"],
+      "relations": [
+        { "predicate": "publishes", "target": "phonics-screening-check" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "dfe-publishes",
+          "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-past-papers.html",
+          "text": "Every year the Department for Education publishes a new phonics screening check."
+        }
+      ]
+    },
+    {
+      "entityId": "pseudo-word",
+      "@type": "Thing",
+      "name": "Pseudo-word (alien word)",
+      "description": "A made-up, pronounceable word with no meaning — called an ‘alien word’ in the check and shown beside a monster — used to test pure decoding because it cannot be recognised from memory.",
+      "sameAs": ["https://www.wikidata.org/wiki/Q1369058"],
+      "relations": [
+        { "predicate": "usedIn", "target": "phonics-screening-check" },
+        { "predicate": "decodedWith", "target": "phonics" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "alien-word-explainer",
+          "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-word-lists.html",
+          "text": "In the real check each one is shown beside a little cartoon monster, and children are told these are “alien words” — the monster’s name — so they know not to try to twist them into a real word they already know."
+        }
+      ]
+    },
+    {
+      "entityId": "phonics-check-buddy",
+      "@type": "WebApplication",
+      "name": "Phonics Check Buddy",
+      "description": "A free, no-login web app for practising the UK Year 1 phonics screening check at home, using the official 2022–2026 papers. Nothing is paywalled.",
+      "sameAs": [],
+      "relations": [
+        { "predicate": "provides", "target": "phonics-screening-check" },
+        { "predicate": "madeBy", "target": "broadhurst-digital-limited" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "pcb-free",
+          "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-practice.html",
+          "text": "Phonics Check Buddy lets your child practise the real phonics screening check format in your browser — free, with no login, no ads and nothing to download."
+        }
+      ]
+    },
+    {
+      "entityId": "broadhurst-digital-limited",
+      "@type": "Organization",
+      "name": "Broadhurst Digital Limited",
+      "description": "The UK company that makes and runs Phonics Check Buddy. It is not affiliated with the Department for Education.",
+      "sameAs": [],
+      "relations": [
+        { "predicate": "makes", "target": "phonics-check-buddy" }
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "bdl-maker",
+          "url": "https://phonicsscreening.co.uk/support.html",
+          "text": "Any donations go to Broadhurst Digital Limited, the small UK company behind this app, and are put straight back into it"
+        }
+      ]
+    }
+  ]
+}

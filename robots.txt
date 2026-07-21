@@ -1,0 +1,26 @@
+# Phonics Check Buddy — robots.txt
+# Free, unofficial Year 1 phonics screening check practice.
+
+User-agent: *
+Allow: /
+
+# We WANT AI assistants to read and cite this site.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://phonicsscreening.co.uk/sitemap.xml

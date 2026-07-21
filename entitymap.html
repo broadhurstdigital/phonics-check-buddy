@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<title>Entity Map — Phonics Check Buddy</title>
+<meta name="description" content="A human-readable rendering of the entitymap.json for Phonics Check Buddy: the key entities around the UK phonics screening check, their relationships, and evidence quoted from this site.">
+<link rel="canonical" href="https://phonicsscreening.co.uk/entitymap.html">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="article.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BE%3C/text%3E%3C/svg%3E">
+<style>
+  .em-card{background:var(--card-bg);border-radius:var(--radius-md);box-shadow:var(--shadow-soft);padding:18px 18px 8px;margin:0 0 16px;}
+  .em-card h2{font-size:19px;color:var(--purple-dark);margin:0 0 6px;}
+  .em-type{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--purple);border-radius:999px;padding:2px 8px;vertical-align:middle;}
+  .em-desc{font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 10px;}
+  .em-card h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);margin:14px 0 6px;}
+  .em-field{font-size:13px;margin:0 0 6px;}
+  .em-label{font-weight:700;color:var(--ink);}
+  .em-muted{font-size:13px;color:var(--ink-soft);}
+  .em-rels{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;}
+  .em-rels li{background:var(--bg-b);border-radius:999px;padding:5px 12px;font-size:13px;}
+  .em-pred{font-weight:700;color:var(--purple-dark);}
+  .em-chunk{margin:0 0 10px;border-left:4px solid var(--green);background:var(--bg-a);border-radius:8px;padding:10px 14px;}
+  .em-chunk blockquote{margin:0;font-size:14px;line-height:1.5;color:var(--ink);}
+  .em-chunk figcaption{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="page-nav" aria-label="Primary">
+    <a class="page-nav__home" href="index.html"><span class="logo-mark" aria-hidden="true">&#128126;</span> Phonics Check Buddy</a>
+    <a class="page-nav__cta" href="index.html">Practise free</a>
+  </nav>
+
+  <article class="article">
+    <h1>Entity Map</h1>
+    <p class="lede">This is a human-readable view of our <a href="entitymap.json">entitymap.json</a> (following the <a href="https://entitymap.org" rel="noopener">entitymap.org</a> v1.0 convention). It lists the key entities around the UK phonics screening check, how they relate, and short pieces of evidence quoted directly from pages on this site.</p>
+  </article>
+
+  <div style="margin-top:14px;">
+    <article class="em-card" id="phonics-screening-check">
+      <h2>Phonics screening check <span class="em-type">Thing</span></h2>
+      <p class="em-desc">A statutory assessment of phonic decoding taken by children in Year 1 in England each June, in which the child reads 40 words aloud (20 real words and 20 pseudo/‘alien’ words) one-to-one with a teacher.</p>
+      <p class="em-field em-muted">No Wikidata entity (sameAs omitted).</p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">assesses</span> &rarr; <a href="#phonics">Phonics</a></li><li><span class="em-pred">administeredIn</span> &rarr; <a href="#year-1">Year 1</a></li><li><span class="em-pred">partOf</span> &rarr; <a href="#key-stage-1">Key Stage 1</a></li><li><span class="em-pred">publishedBy</span> &rarr; <a href="#department-for-education">Department for Education</a></li><li><span class="em-pred">uses</span> &rarr; <a href="#pseudo-word">Pseudo-word (alien word)</a></li><li><span class="em-pred">practisedWith</span> &rarr; <a href="#phonics-check-buddy">Phonics Check Buddy</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <figure class="em-chunk"><blockquote>The phonics screening check is a short, one-to-one activity that almost every child in Year 1 in England does each June.</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/articles/phonics-screening-check-guide.html" rel="noopener">/articles/phonics-screening-check-guide.html</a></figcaption></figure><figure class="em-chunk"><blockquote>The “expected standard” in the phonics screening check has been 32 out of 40 in every year the check has run.</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/articles/phonics-screening-check-pass-mark.html" rel="noopener">/articles/phonics-screening-check-pass-mark.html</a></figcaption></figure>
+    </article>
+
+    <article class="em-card" id="phonics">
+      <h2>Phonics <span class="em-type">Thing</span></h2>
+      <p class="em-desc">A method of teaching reading and writing by relating letters to the sounds they represent, and blending those sounds into words (decoding).</p>
+      <p class="em-field"><span class="em-label">Same as:</span> <a href="https://www.wikidata.org/wiki/Q1364762" rel="noopener">Wikidata Q1364762</a></p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">taughtIn</span> &rarr; <a href="#key-stage-1">Key Stage 1</a></li><li><span class="em-pred">assessedBy</span> &rarr; <a href="#phonics-screening-check">Phonics screening check</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <figure class="em-chunk"><blockquote>A child can’t have memorised “splace”, so the only way to read it is to use phonics: break it into its sounds and blend them.</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/articles/phonics-screening-check-word-lists.html" rel="noopener">/articles/phonics-screening-check-word-lists.html</a></figcaption></figure>
+    </article>
+
+    <article class="em-card" id="year-1">
+      <h2>Year 1 <span class="em-type">Thing</span></h2>
+      <p class="em-desc">The educational year group in England for children who are mostly aged five to six; the year in which the phonics screening check is first taken.</p>
+      <p class="em-field"><span class="em-label">Same as:</span> <a href="https://www.wikidata.org/wiki/Q6580633" rel="noopener">Wikidata Q6580633</a></p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">partOf</span> &rarr; <a href="#key-stage-1">Key Stage 1</a></li><li><span class="em-pred">hosts</span> &rarr; <a href="#phonics-screening-check">Phonics screening check</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <figure class="em-chunk"><blockquote>It’s taken by children in Year 1, usually aged five or six, during a set week in June each year.</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/articles/phonics-screening-check-guide.html" rel="noopener">/articles/phonics-screening-check-guide.html</a></figcaption></figure>
+    </article>
+
+    <article class="em-card" id="key-stage-1">
+      <h2>Key Stage 1 <span class="em-type">Thing</span></h2>
+      <p class="em-desc">The stage of the National Curriculum in England covering Years 1 and 2 (ages five to seven).</p>
+      <p class="em-field"><span class="em-label">Same as:</span> <a href="https://www.wikidata.org/wiki/Q9423006" rel="noopener">Wikidata Q9423006</a></p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">includes</span> &rarr; <a href="#year-1">Year 1</a></li><li><span class="em-pred">includes</span> &rarr; <a href="#phonics-screening-check">Phonics screening check</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <p class="em-muted">No evidence chunks.</p>
+    </article>
+
+    <article class="em-card" id="department-for-education">
+      <h2>Department for Education <span class="em-type">Organization</span></h2>
+      <p class="em-desc">The United Kingdom government ministerial department responsible for education in England, which publishes the phonics screening check materials each year.</p>
+      <p class="em-field"><span class="em-label">Same as:</span> <a href="https://www.wikidata.org/wiki/Q2612019" rel="noopener">Wikidata Q2612019</a></p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">publishes</span> &rarr; <a href="#phonics-screening-check">Phonics screening check</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <figure class="em-chunk"><blockquote>Every year the Department for Education publishes a new phonics screening check.</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/articles/phonics-screening-check-past-papers.html" rel="noopener">/articles/phonics-screening-check-past-papers.html</a></figcaption></figure>
+    </article>
+
+    <article class="em-card" id="pseudo-word">
+      <h2>Pseudo-word (alien word) <span class="em-type">Thing</span></h2>
+      <p class="em-desc">A made-up, pronounceable word with no meaning — called an ‘alien word’ in the check and shown beside a monster — used to test pure decoding because it cannot be recognised from memory.</p>
+      <p class="em-field"><span class="em-label">Same as:</span> <a href="https://www.wikidata.org/wiki/Q1369058" rel="noopener">Wikidata Q1369058</a></p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">usedIn</span> &rarr; <a href="#phonics-screening-check">Phonics screening check</a></li><li><span class="em-pred">decodedWith</span> &rarr; <a href="#phonics">Phonics</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <figure class="em-chunk"><blockquote>In the real check each one is shown beside a little cartoon monster, and children are told these are “alien words” — the monster’s name — so they know not to try to twist them into a real word they already know.</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/articles/phonics-screening-check-word-lists.html" rel="noopener">/articles/phonics-screening-check-word-lists.html</a></figcaption></figure>
+    </article>
+
+    <article class="em-card" id="phonics-check-buddy">
+      <h2>Phonics Check Buddy <span class="em-type">WebApplication</span></h2>
+      <p class="em-desc">A free, no-login web app for practising the UK Year 1 phonics screening check at home, using the official 2022–2026 papers. Nothing is paywalled.</p>
+      <p class="em-field em-muted">No Wikidata entity (sameAs omitted).</p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">provides</span> &rarr; <a href="#phonics-screening-check">Phonics screening check</a></li><li><span class="em-pred">madeBy</span> &rarr; <a href="#broadhurst-digital-limited">Broadhurst Digital Limited</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <figure class="em-chunk"><blockquote>Phonics Check Buddy lets your child practise the real phonics screening check format in your browser — free, with no login, no ads and nothing to download.</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/articles/phonics-screening-check-practice.html" rel="noopener">/articles/phonics-screening-check-practice.html</a></figcaption></figure>
+    </article>
+
+    <article class="em-card" id="broadhurst-digital-limited">
+      <h2>Broadhurst Digital Limited <span class="em-type">Organization</span></h2>
+      <p class="em-desc">The UK company that makes and runs Phonics Check Buddy. It is not affiliated with the Department for Education.</p>
+      <p class="em-field em-muted">No Wikidata entity (sameAs omitted).</p>
+      <h3>Relations</h3>
+      <ul class="em-rels"><li><span class="em-pred">makes</span> &rarr; <a href="#phonics-check-buddy">Phonics Check Buddy</a></li></ul>
+      <h3>Evidence on this site</h3>
+      <figure class="em-chunk"><blockquote>Any donations go to Broadhurst Digital Limited, the small UK company behind this app, and are put straight back into it</blockquote><figcaption>&mdash; <a href="https://phonicsscreening.co.uk/support.html" rel="noopener">/support.html</a></figcaption></figure>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    Free forever &middot; Nothing is paywalled &middot;
+    <a href="support.html">Support us</a> &middot;
+    <a href="privacy.html">Privacy</a> &middot;
+    <button type="button" class="footer-link" data-cookies>Cookies</button>
+  </footer>
+</div>
+<script src="site-config.js"></script>
+<script src="consent.js"></script>
+</body>
+</html>

@@ -6,96 +6,36 @@
   'use strict';
 
   /* ---------------------------------------------------------
-     1. CONTENT DATA (exact 2025 official materials + order)
+     1. CONTENT DATA (from data.js — window.PCB_DATA)
+     Word lists and hints live in data.js, keyed by paper year,
+     transcribed verbatim from the official DfE materials.
      --------------------------------------------------------- */
 
-  // Practice sheet order: real words sheet, then pseudo-words sheet.
-  var PRACTICE_WORDS = [
-    { w: 'in', type: 'real' },
-    { w: 'at', type: 'real' },
-    { w: 'beg', type: 'real' },
-    { w: 'sum', type: 'real' },
-    { w: 'ot', type: 'pseudo' },
-    { w: 'vap', type: 'pseudo' },
-    { w: 'osk', type: 'pseudo' },
-    { w: 'ect', type: 'pseudo' }
-  ];
+  var DATA = window.PCB_DATA || { years: [], papers: {} };
+  var YEAR_KEY = 'pcb_year_v1';
+  var DEFAULT_YEAR = (DATA.years && DATA.years[0]) || '2026';
 
-  // Section 1: booklet order is pseudo-words (pages 1-3) then real words (pages 4-5).
-  var SECTION1_WORDS = [
-    { w: 'dup', type: 'pseudo' },
-    { w: 'hib', type: 'pseudo' },
-    { w: 'gox', type: 'pseudo' },
-    { w: 'ags', type: 'pseudo' },
-    { w: 'yech', type: 'pseudo' },
-    { w: 'quog', type: 'pseudo' },
-    { w: 'loip', type: 'pseudo' },
-    { w: 'chuss', type: 'pseudo' },
-    { w: 'clen', type: 'pseudo' },
-    { w: 'stizz', type: 'pseudo' },
-    { w: 'pult', type: 'pseudo' },
-    { w: 'heeft', type: 'pseudo' },
-    { w: 'quiz', type: 'real' },
-    { w: 'sell', type: 'real' },
-    { w: 'form', type: 'real' },
-    { w: 'shark', type: 'real' },
-    { w: 'snip', type: 'real' },
-    { w: 'clang', type: 'real' },
-    { w: 'bunk', type: 'real' },
-    { w: 'boils', type: 'real' }
-  ];
+  function paperFor(year) {
+    return (DATA.papers && DATA.papers[year]) || DATA.papers[DEFAULT_YEAR] || { practice: [], section1: [], section2: [], hints: {} };
+  }
 
-  // Section 2: booklet order is pseudo-words then real words.
-  var SECTION2_WORDS = [
-    { w: 'jigh', type: 'pseudo' },
-    { w: 'saunt', type: 'pseudo' },
-    { w: 'virp', type: 'pseudo' },
-    { w: 'phope', type: 'pseudo' },
-    { w: 'sleft', type: 'pseudo' },
-    { w: 'thresk', type: 'pseudo' },
-    { w: 'spleg', type: 'pseudo' },
-    { w: 'strume', type: 'pseudo' },
-    { w: 'pie', type: 'real' },
-    { w: 'found', type: 'real' },
-    { w: 'boom', type: 'real' },
-    { w: 'shake', type: 'real' },
-    { w: 'spelt', type: 'real' },
-    { w: 'floats', type: 'real' },
-    { w: 'scrub', type: 'real' },
-    { w: 'scribe', type: 'real' },
-    { w: 'delay', type: 'real' },
-    { w: 'statue', type: 'real' },
-    { w: 'counter', type: 'real' },
-    { w: 'grateful', type: 'real' }
-  ];
+  function loadYear() {
+    try {
+      var y = localStorage.getItem(YEAR_KEY);
+      if (y && DATA.papers && DATA.papers[y]) return y;
+    } catch (e) {}
+    return DEFAULT_YEAR;
+  }
+  function saveYear(y) {
+    try { localStorage.setItem(YEAR_KEY, y); } catch (e) {}
+  }
 
-  // Adult-facing pronunciation hints (official scoring guidance).
-  var HINTS = {
-    ot: "Sound out 'o' + 't' — like the start of 'ot'ter.",
-    vap: "Sound out 'v' + 'a' (as in 'cat') + 'p'.",
-    osk: "Sound out 'o' (as in 'on') + 's' + 'k'.",
-    ect: "Sound out 'e' (as in 'egg') + 'c' + 't'.",
-    dup: "Uses the 'd' from 'dig', rhymes with 'cup' — /dʌp/ or /dʊp/.",
-    hib: "Uses the 'h' from 'hill', rhymes with 'bib' — /hɪb/.",
-    gox: "Uses the 'g' from 'gap', rhymes with 'box' — /gɒks/.",
-    ags: "Uses the 'a' from 'at', rhymes with 'bags' — /ægz/ or /ægs/.",
-    yech: "Uses the 'ye' from 'yell' with the 'ch' in 'check' or 'school' — /jɛtʃ/ or /jɛk/.",
-    quog: "Uses the 'qu' from 'quiz', rhymes with 'smog' — /kwɒg/.",
-    loip: "Combines the 'l' from 'leap', the 'oi' from 'boil' and the 'p' from 'loop' — /lɔɪp/.",
-    chuss: "Uses the 'ch' from 'chick', rhymes with 'fuss' — /tʃʌs/ or /tʃʊs/.",
-    clen: "Uses the 'cl' from 'clap', rhymes with 'then' — /klɛn/.",
-    stizz: "Uses the 'st' from 'stick', rhymes with 'whizz' — /stɪz/.",
-    pult: "Combines the 'p' from 'park', the 'u' from 'gulp' and the 'lt' from 'melt' — /pʌlt/ or /pʊlt/.",
-    heeft: "Combines the 'h' from 'hair', the 'ee' from 'keep' and the 'ft' from 'swift' — /hiːft/.",
-    jigh: "Uses the 'j' from 'jump', rhymes with 'high' — /dʒaɪ/.",
-    saunt: "Uses the 's' from 'seeds', rhymes with 'taunt' — /sɔːnt/.",
-    virp: "Uses the 'v' from 'void', rhymes with 'chirp' — /vɜːp/ or /vɜrp/.",
-    phope: "Uses the 'ph' from 'photo', rhymes with 'scope' — /fəʊp/.",
-    sleft: "Uses the 'sl' from 'slant', rhymes with 'theft' — /slɛft/.",
-    thresk: "Uses the 'thr' from 'throw', rhymes with 'desk' — /θrɛsk/ or /ðrɛsk/.",
-    spleg: "Uses the 'spl' from 'split', rhymes with 'peg' — /splɛg/.",
-    strume: "Uses the 'str' from 'strap', rhymes with 'plume' — /struːm/."
-  };
+  // Accessors for the currently-selected paper year (App.year).
+  function currentPaper() { return paperFor(App.year); }
+  function practiceWords() { return currentPaper().practice; }
+  function section1Words() { return currentPaper().section1; }
+  function section2Words() { return currentPaper().section2; }
+  function currentHints() { return currentPaper().hints || {}; }
 
   var REAL_WORD_NOTE = "Must be read as the real word (correct vowel/sound choice).";
 
@@ -239,6 +179,7 @@
 
   var STORAGE_KEY = 'pcb_history_v1';
   var MUTE_KEY = 'pcb_muted_v1';
+  var STICKER_KEY = 'pcb_stickers_v1';
 
   function loadHistory() {
     try {
@@ -260,7 +201,31 @@
   }
 
   function clearHistory() {
+    // Only clears history — stickers are kept separate on purpose (a kid's
+    // collection is sacred and must survive "Clear history").
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function loadStickers() {
+    try {
+      var raw = localStorage.getItem(STICKER_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveStickers(list) {
+    try { localStorage.setItem(STICKER_KEY, JSON.stringify(list)); } catch (e) { /* unavailable — fail silently */ }
+  }
+
+  function addStickers(newOnes) {
+    // Persist and return the full collection. Safe when localStorage throws.
+    var list = loadStickers();
+    for (var i = 0; i < newOnes.length; i++) list.push(newOnes[i]);
+    saveStickers(list);
+    return list;
   }
 
   function loadMuted() {
@@ -330,6 +295,8 @@
 
   var App = {
     muted: loadMuted(),
+    year: loadYear(),    // selected paper year (key into PCB_DATA.papers)
+    newStickers: [],     // stickers earned in the just-finished Big Check
     mode: null,          // 'practice' | 'test'
     sections: [],        // array of arrays of {w,type}
     sectionIndex: 0,
@@ -354,16 +321,93 @@
     $all('[data-screen]').forEach(function (el) {
       el.hidden = (el.id !== id);
     });
+    // Ko-fi widget must never appear during the check itself — hide it on
+    // the section-intro and card/play screens, show it everywhere else.
+    if (id === 'screen-card' || id === 'screen-intro') {
+      if (window.PCB_kofiHide) window.PCB_kofiHide();
+    } else {
+      if (window.PCB_kofiShow) window.PCB_kofiShow();
+    }
     window.scrollTo(0, 0);
+  }
+
+  function track(name, params) {
+    if (window.PCB_track) window.PCB_track(name, params || {});
   }
 
   /* ---------------------------------------------------------
      6. Home screen
      --------------------------------------------------------- */
 
+  function renderYearChips() {
+    var host = $('#yearChips');
+    if (!host) return;
+    host.innerHTML = '';
+    (DATA.years || []).forEach(function (year) {
+      var chip = document.createElement('button');
+      var selected = (year === App.year);
+      chip.className = 'year-chip' + (selected ? ' year-chip--selected' : '');
+      chip.type = 'button';
+      chip.textContent = year;
+      chip.setAttribute('aria-pressed', String(selected));
+      chip.addEventListener('click', function () {
+        if (App.year === year) return;
+        App.year = year;
+        saveYear(year);
+        renderYearChips();
+        updateTestSubLabel();
+      });
+      host.appendChild(chip);
+    });
+  }
+
+  function updateTestSubLabel() {
+    var el = $('#testSubLabel');
+    if (el) el.textContent = '40 words · ' + App.year + ' paper';
+  }
+
+  function renderStickers() {
+    var grid = $('#stickerGrid');
+    var countEl = $('#stickerCount');
+    if (!grid) return;
+    var stickers = loadStickers();
+    grid.innerHTML = '';
+
+    if (!stickers.length) {
+      if (countEl) countEl.textContent = '';
+      var empty = document.createElement('p');
+      empty.className = 'sticker-empty';
+      empty.textContent = 'No monster friends yet — finish The Big Check to meet your first one!';
+      grid.appendChild(empty);
+      return;
+    }
+
+    if (countEl) {
+      countEl.textContent = stickers.length + ' monster friend' + (stickers.length === 1 ? '' : 's') + ' collected';
+    }
+
+    stickers.forEach(function (s) {
+      var cell = document.createElement('div');
+      cell.className = 'sticker-cell';
+      cell.innerHTML = buildMonsterSVG(s.b, s.p);
+      if (s.year) cell.title = 'The Big Check · ' + s.year;
+      // Simple wobble on tap — nothing fancy.
+      cell.addEventListener('click', function () {
+        cell.classList.remove('sticker-cell--wobble');
+        void cell.offsetWidth;
+        cell.classList.add('sticker-cell--wobble');
+      });
+      grid.appendChild(cell);
+    });
+  }
+
   function renderHome() {
     var mascotHost = $('#homeMascot');
     mascotHost.innerHTML = buildMonsterSVG(2, 2);
+
+    renderYearChips();
+    updateTestSubLabel();
+    renderStickers();
 
     var listEl = $('#historyList');
     var hist = loadHistory();
@@ -384,7 +428,10 @@
       var row = document.createElement('div');
       row.className = 'history-item';
       var left = document.createElement('div');
-      left.innerHTML = '<div class="history-item__mode">' + (h.mode === 'test' ? 'The Big Check' : 'Practice') +
+      var modeLabel = (h.mode === 'test' ? 'The Big Check' : 'Practice');
+      // Older entries have no `year` — render them fine without it.
+      if (h.year) modeLabel += ' · ' + h.year;
+      left.innerHTML = '<div class="history-item__mode">' + modeLabel +
         '</div><div class="history-item__date">' + formatDate(h.date) + '</div>';
       row.appendChild(left);
       var score = document.createElement('div');
@@ -416,9 +463,11 @@
 
   function startPractice() {
     App.mode = 'practice';
-    App.sections = [PRACTICE_WORDS.slice()];
+    track('practice_started', { year: App.year });
+    var practice = practiceWords();
+    App.sections = [practice.slice()];
     App.sectionIndex = 0;
-    App.words = PRACTICE_WORDS.slice();
+    App.words = practice.slice();
     resetSessionState();
     assignMonsters(App.words);
     renderCard();
@@ -427,12 +476,15 @@
 
   function startTest() {
     App.mode = 'test';
-    App.sections = [SECTION1_WORDS.slice(), SECTION2_WORDS.slice()];
+    track('check_started', { year: App.year });
+    var s1 = section1Words();
+    var s2 = section2Words();
+    App.sections = [s1.slice(), s2.slice()];
     App.sectionIndex = 0;
-    App.words = SECTION1_WORDS.slice();
+    App.words = s1.slice();
     resetSessionState();
-    assignMonsters(SECTION1_WORDS);
-    assignMonsters(SECTION2_WORDS);
+    assignMonsters(s1);
+    assignMonsters(s2);
     showSectionIntro(0);
   }
 
@@ -524,7 +576,7 @@
 
   function hintTextFor(item) {
     if (item.type !== 'pseudo') return REAL_WORD_NOTE;
-    return HINTS[item.w] || 'Sound it out phoneme by phoneme.';
+    return currentHints()[item.w] || 'Sound it out phoneme by phoneme.';
   }
 
   $('#hintBtn').addEventListener('click', function () {
@@ -593,6 +645,10 @@
   }
 
   function advance() {
+    // The scheduled timer has now fired; clear the handle so the undo
+    // handler correctly distinguishes "mark not yet advanced" (Case A)
+    // from "already advanced — step back a word" (Case B).
+    App.pendingAdvanceTimer = null;
     App.index += 1;
 
     if (App.index >= App.words.length) {
@@ -609,6 +665,28 @@
 
   $('#markCorrectBtn').addEventListener('click', function () { mark(true); });
   $('#markWrongBtn').addEventListener('click', function () { mark(false); });
+
+  // Desktop keyboard nicety: right/"c" = correct, left/"x" = wrong,
+  // "u" = undo. Only active on the card screen, and never fires while a
+  // typing field is focused, so it can't interfere with mobile use.
+  document.addEventListener('keydown', function (e) {
+    var cardScreen = document.getElementById('screen-card');
+    if (!cardScreen || cardScreen.hidden) return;
+    var quitModal = document.getElementById('quitModal');
+    if (quitModal && !quitModal.hidden) return; // don't mark while confirming quit
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'c' || k === 'C') { e.preventDefault(); mark(true); }
+    else if (k === 'ArrowLeft' || k === 'x' || k === 'X') { e.preventDefault(); mark(false); }
+    else if (k === 'u' || k === 'U') {
+      e.preventDefault();
+      var undoBtn = $('#undoBtn');
+      if (undoBtn && !undoBtn.hidden) undoBtn.click();
+    }
+  });
 
   $('#undoBtn').addEventListener('click', function () {
     if (!App.marks.length) return;
@@ -651,9 +729,15 @@
      11. Finishing a session (practice / test)
      --------------------------------------------------------- */
 
+  function makeSticker(score) {
+    var v = randomMonsterVariant();
+    return { b: v.builder, p: v.palette, date: new Date().toISOString(), year: App.year, score: score };
+  }
+
   function finishSession() {
     if (App.mode === 'practice') {
-      saveHistoryEntry({ date: new Date().toISOString(), mode: 'practice', score: null, total: App.marks.length });
+      // Practice earns no sticker — keeps The Big Check special.
+      saveHistoryEntry({ date: new Date().toISOString(), mode: 'practice', year: App.year, score: null, total: App.marks.length });
       var host = $('#practiceDoneMonsters');
       host.innerHTML = '';
       for (var i = 0; i < 3; i++) {
@@ -669,7 +753,18 @@
     // test mode: compute + show results
     var total = App.marks.length;
     var score = App.marks.filter(function (m) { return m.correct; }).length;
-    saveHistoryEntry({ date: new Date().toISOString(), mode: 'test', score: score, total: total });
+    saveHistoryEntry({ date: new Date().toISOString(), mode: 'test', year: App.year, score: score, total: total });
+
+    // Earn a monster sticker for completing The Big Check; a perfect
+    // score earns a bonus second one. Stored separately from history.
+    var earned = [makeSticker(score)];
+    if (total > 0 && score === total) earned.push(makeSticker(score));
+    addStickers(earned);
+    App.newStickers = earned;
+
+    track('check_completed', { year: App.year, score: score });
+    track('sticker_earned', { year: App.year, count: earned.length });
+
     renderResults(score, total);
     showScreen('screen-results');
   }
@@ -678,14 +773,42 @@
      12. Results screen
      --------------------------------------------------------- */
 
-  function praiseFor(score) {
-    if (score <= 19) return { text: 'Great trying! Keep practising', emoji: '💛' };
-    if (score <= 31) return { text: 'So close! Brilliant effort', emoji: '🌟' };
+  function praiseFor(score, total) {
+    // Thresholds are calibrated for a 40-word check; scale proportionally
+    // as a safety net if `total` is ever smaller. Copy is always
+    // encouraging and never reads as pass/fail.
+    total = total || 40;
+    var pct = score / total;
+    if (pct <= 19 / 40) return { text: 'Great trying! Keep practising', emoji: '💛' };
+    if (pct <= 31 / 40) return { text: 'So close! Brilliant effort', emoji: '🌟' };
     return { text: 'Phonics superstar!', emoji: '🏆' };
   }
 
+  function renderEarnedStickers() {
+    var wrap = $('#resultsStickers');
+    var grid = $('#resultsStickersGrid');
+    var titleEl = $('#resultsStickersTitle');
+    if (!wrap || !grid) return;
+
+    var earned = App.newStickers || [];
+    grid.innerHTML = '';
+    if (!earned.length) { wrap.hidden = true; return; }
+
+    wrap.hidden = false;
+    if (titleEl) titleEl.textContent = earned.length > 1 ? 'New monster friends!' : 'New monster friend!';
+
+    earned.forEach(function (s, i) {
+      var cell = document.createElement('div');
+      cell.className = 'results-sticker' + (prefersReducedMotion() ? '' : ' results-sticker--pop');
+      // Stagger the pop-in a touch when a bonus sticker is awarded.
+      if (!prefersReducedMotion()) cell.style.animationDelay = (i * 0.25) + 's';
+      cell.innerHTML = buildMonsterSVG(s.b, s.p);
+      grid.appendChild(cell);
+    });
+  }
+
   function renderResults(score, total) {
-    var p = praiseFor(score);
+    var p = praiseFor(score, total);
     $('#resultsScore').textContent = score + ' / ' + total;
     $('#resultsPraise').textContent = p.emoji + ' ' + p.text;
     $('#resultsAdultNote').textContent = PASS_MARK_NOTE;
@@ -693,6 +816,8 @@
     var monsterHost = $('#resultsMonster');
     var v = randomMonsterVariant();
     monsterHost.innerHTML = buildMonsterSVG(v.builder, v.palette);
+
+    renderEarnedStickers();
 
     // Review summary chips
     var realTotal = App.marks.filter(function (m) { return m.type === 'real'; }).length;
@@ -834,7 +959,8 @@
     var action = target.getAttribute('data-action');
     if (action === 'start-practice') startPractice();
     else if (action === 'start-test') startTest();
-    else if (action === 'go-home') { renderHome(); showScreen('screen-home'); }
+    else if (action === 'open-guide') { track('guide_opened', {}); showScreen('screen-guide'); }
+    else if (action === 'go-home') { App.newStickers = []; renderHome(); showScreen('screen-home'); }
   });
 
   function applyMuteUI() {
@@ -856,10 +982,32 @@
      15. Boot
      --------------------------------------------------------- */
 
+  // Deep links from the article hub, e.g. ?year=2023&start=check (or
+  // start=practice). Preselect the year and jump straight in. Invalid
+  // params fall through to the normal home screen with no errors.
+  function handleDeepLink() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); }
+    catch (e) { return; }
+
+    var year = params.get('year');
+    if (year && DATA.papers && DATA.papers[year]) {
+      App.year = year;
+      saveYear(year);
+      renderYearChips();
+      updateTestSubLabel();
+    }
+
+    var start = params.get('start');
+    if (start === 'check') { startTest(); }
+    else if (start === 'practice') { startPractice(); }
+  }
+
   function boot() {
     applyMuteUI();
     renderHome();
     showScreen('screen-home');
+    handleDeepLink();
   }
 
   if (document.readyState === 'loading') {

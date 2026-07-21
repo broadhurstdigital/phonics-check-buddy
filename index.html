@@ -4,13 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#7c5cff">
-<title>Phonics Check Buddy</title>
-<meta name="description" content="A friendly practice buddy for the Year 1 phonics screening check.">
+<title>Free Phonics Screening Check Practice — Phonics Check Buddy</title>
+<meta name="description" content="Free, no-login practice for the Year 1 phonics screening check. Real words and alien (pseudo) words from the official 2022–2026 papers, marked as you go. Made by a UK parent.">
+<link rel="canonical" href="https://phonicsscreening.co.uk/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phonics Check Buddy">
+<meta property="og:title" content="Free Phonics Screening Check Practice — Phonics Check Buddy">
+<meta property="og:description" content="Free, no-login practice for the Year 1 phonics screening check, using the official 2022–2026 papers. Nothing is paywalled.">
+<meta property="og:url" content="https://phonicsscreening.co.uk/">
+<meta property="og:image" content="https://phonicsscreening.co.uk/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Phonics Screening Check Practice — Phonics Check Buddy">
+<meta name="twitter:description" content="Free, no-login Year 1 phonics screening check practice using the official 2022–2026 papers.">
+<meta name="twitter:image" content="https://phonicsscreening.co.uk/og-image.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Phonics Check Buddy",
+      "url": "https://phonicsscreening.co.uk/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free interactive practice for the UK Year 1 phonics screening check, using the official 2022–2026 papers. Real and alien (pseudo) words, marked as you go. No login, nothing paywalled.",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+      "publisher": { "@type": "Organization", "name": "Broadhurst Digital Limited", "url": "https://broadhurst.digital" }
+    },
+    {
+      "@type": "Organization",
+      "name": "Broadhurst Digital Limited",
+      "url": "https://broadhurst.digital",
+      "email": "martin@broadhurst.digital"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Phonics Check Buddy",
+      "url": "https://phonicsscreening.co.uk/",
+      "inLanguage": "en-GB",
+      "publisher": { "@type": "Organization", "name": "Broadhurst Digital Limited" }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Year 1 phonics screening check?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is a short, one-to-one check taken in Year 1 (usually age 5–6) in June. A child reads 40 words aloud to a teacher — 20 real words and 20 made-up “alien” words — to show how well they can decode using phonics." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the phonics screening check pass mark?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The threshold is set nationally each year and has been 32 out of 40 in recent years. Children who do not meet it get another go in Year 2. It is a snapshot of decoding at one moment, not a judgement of overall reading." }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a correct answer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Reading the whole word straight off, or sounding it out and blending it correctly, both count. Regional accents are fine, and a self-correction still counts. For alien words, more than one pronunciation can be accepted." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are alien or pseudo-words?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Alien words (also called pseudo-words or nonsense words) are made-up words like “vap” or “splace”. They are shown with a little monster picture so a child knows it is not a real word. They test pure decoding because a child cannot recognise them from memory." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div id="app" class="app">
@@ -39,13 +112,115 @@
       <button class="big-btn big-btn--test" data-action="start-test">
         <span class="big-btn__emoji" aria-hidden="true">🏆</span>
         <span class="big-btn__label">The Big Check</span>
-        <span class="big-btn__sub">40 words, just like school</span>
+        <span class="big-btn__sub" id="testSubLabel">40 words · 2026 paper</span>
       </button>
+    </div>
+
+    <div class="home-years">
+      <span class="home-years__label" id="yearChipsLabel">Choose a paper</span>
+      <div class="year-chips" id="yearChips" role="group" aria-labelledby="yearChipsLabel"></div>
+    </div>
+
+    <div class="home-guide-link">
+      <button class="text-link-btn" data-action="open-guide">📖 For grown-ups: how the check works</button>
+      <a class="text-link-btn" href="support.html">☕ Support the app</a>
+    </div>
+
+    <div class="home-stickers" id="homeStickers">
+      <h2 class="section-heading">Monster friends</h2>
+      <p class="sticker-count" id="stickerCount"></p>
+      <div id="stickerGrid" class="sticker-grid"></div>
     </div>
 
     <div class="home-history" id="homeHistory">
       <h2 class="section-heading">Your history</h2>
       <div id="historyList" class="history-list"></div>
+    </div>
+
+    <nav class="home-guides" aria-label="Guides for parents">
+      <h2 class="section-heading">Guides for parents</h2>
+      <ul class="guides-list">
+        <li><a href="articles/phonics-screening-check-guide.html">What is the phonics screening check?</a></li>
+        <li><a href="articles/phonics-screening-check-practice.html">Practise online, free (no sign-up)</a></li>
+        <li><a href="articles/phonics-screening-check-past-papers.html">Past papers 2022–2026</a></li>
+        <li><a href="articles/phonics-screening-check-word-lists.html">Word lists: real &amp; alien words</a></li>
+        <li><a href="articles/phonics-screening-check-pass-mark.html">Pass mark &amp; what results mean</a></li>
+        <li><a href="articles/what-if-my-child-doesnt-pass-phonics-screening-check.html">If your child doesn’t pass</a></li>
+        <li><a href="articles/how-to-help-your-child-with-phonics.html">How to help at home</a></li>
+        <li><a href="articles/phonics-screening-check-2026.html">Phonics screening check 2026</a></li>
+      </ul>
+    </nav>
+
+    <footer class="site-footer">
+      Free forever · Nothing is paywalled ·
+      <a href="support.html">Support us</a> ·
+      <a href="privacy.html">Privacy</a> ·
+      <button type="button" class="footer-link" data-cookies>Cookies</button>
+    </footer>
+  </section>
+
+  <!-- FOR GROWN-UPS GUIDE SCREEN -->
+  <section id="screen-guide" class="screen" data-screen hidden>
+    <header class="topbar">
+      <button class="icon-btn" data-action="go-home" aria-label="Back home">←</button>
+      <h2 class="topbar-title">For grown-ups</h2>
+      <span class="icon-btn icon-btn--spacer" aria-hidden="true"></span>
+    </header>
+
+    <div class="guide-wrap">
+      <div class="guide-card">
+        <h1 class="guide-title">How the check works</h1>
+
+        <h3>What the check is</h3>
+        <ul>
+          <li>40 words in total, split into two sections of 20.</li>
+          <li>Half are real words (like "clip" or "chess") and half are made-up "alien" words, shown with a little monster picture so your child knows it isn't a real word.</li>
+          <li>It happens in June, in Year 1 (usually age 5–6).</li>
+          <li>It's done one-to-one with a teacher and only takes a few minutes.</li>
+        </ul>
+
+        <h3>How to run it at home</h3>
+        <ul>
+          <li>Show your child one word at a time and ask them to read it aloud.</li>
+          <li>There's no need to rush — let them take their time sounding it out.</li>
+          <li>Sounding out each letter/sound and then blending it into the word ("c-l-i-p… clip") is exactly what's expected, not a sign of struggling.</li>
+          <li>If they get stuck, gently move on to the next word rather than giving the answer.</li>
+          <li>Keep it light and low-pressure — no clock-watching, and stop if it stops being fun.</li>
+        </ul>
+
+        <h3>What counts as correct</h3>
+        <ul>
+          <li>Reading the whole word straight off, or sounding it out and then blending it correctly, both count as correct.</li>
+          <li>Regional accents are absolutely fine — the check accepts them.</li>
+          <li>For made-up words, more than one pronunciation can be right — tap the ? on any monster word to see the accepted pronunciations from the official guidance.</li>
+          <li>If your child reads it wrong then corrects themselves, that still counts as correct.</li>
+          <li>One thing that counts as <strong>incorrect</strong>: turning a made-up word into a similar real word (e.g. reading "jair" as "chair") — the sounds have to match the letters.</li>
+        </ul>
+
+        <h3>The pass mark and what results mean</h3>
+        <ul>
+          <li>The threshold in recent years has been around 32 out of 40 (it's set nationally each year).</li>
+          <li>Children who don't meet it get another go in Year 2.</li>
+          <li>This is just a snapshot of decoding skills at one point in time, not a judgment of your child's reading — plenty of children who don't pass first time catch up quickly.</li>
+        </ul>
+
+        <h3>Common marking mistakes to avoid</h3>
+        <ul>
+          <li>Marking a word wrong just because your child sounded it out slowly — slow-but-correct blending still counts.</li>
+          <li>Being thrown by an accent and marking a normal regional pronunciation as wrong.</li>
+          <li>Not realising there's more than one acceptable way to say a made-up word — check the ? hint before marking.</li>
+          <li>Treating a self-correction as a mistake — the corrected final answer is what counts.</li>
+        </ul>
+
+        <p class="guide-source">Pronunciation hints for the monster words come from the official DfE phonics screening check scoring guidance.</p>
+        <p class="guide-disclaimer">This is an unofficial practice tool for family use and is not affiliated with the UK Department for Education or the official phonics screening check.</p>
+
+        <p class="guide-support">Phonics Check Buddy is free for everyone and nothing is ever paywalled. If it’s useful to your family, you can <a href="support.html">support the app</a> — donations just help keep it running.</p>
+
+        <div class="guide-actions">
+          <button class="pill-btn pill-btn--go" data-action="go-home">Back home</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -117,6 +292,12 @@
       <div class="results-monster" id="resultsMonster" aria-hidden="true"></div>
       <h2 class="results-score" id="resultsScore">0 / 40</h2>
       <p class="results-praise" id="resultsPraise"></p>
+
+      <div class="results-stickers" id="resultsStickers" hidden>
+        <p class="results-stickers__title" id="resultsStickersTitle">New monster friend!</p>
+        <div class="results-stickers__grid" id="resultsStickersGrid"></div>
+      </div>
+
       <p class="results-adultnote" id="resultsAdultNote"></p>
 
       <button class="pill-btn pill-btn--outline" id="toggleReviewBtn" aria-expanded="false">Show adult review</button>
@@ -125,6 +306,13 @@
         <div class="review-summary" id="reviewSummary"></div>
         <div id="reviewSections"></div>
         <div class="review-misses" id="reviewMisses"></div>
+      </div>
+
+      <div class="support-card">
+        <h3 class="support-card__title">Did this help your family?</h3>
+        <p class="support-card__body">Phonics Check Buddy is free for everyone, always. If you’d like to support it, a small donation to keep it running means the world.</p>
+        <a class="pill-btn pill-btn--kofi" href="https://ko-fi.com/martinbroadhurst" target="_blank" rel="noopener" data-kofi>☕ Support us on Ko-fi</a>
+        <p class="support-card__note">Everything here is free — donations never unlock anything, because there’s nothing locked.</p>
       </div>
 
       <div class="results-actions">
@@ -146,6 +334,10 @@
   </div>
 
 </div>
+<script src="site-config.js"></script>
+<script src="consent.js"></script>
+<script src="kofi.js"></script>
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
