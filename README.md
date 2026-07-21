@@ -10,8 +10,8 @@ domain is `site-config.js` → `siteUrl`, mirrored in every hardcoded `<link rel
 
 - **Practice mode** — 8 warm-up words (4 real, 4 pseudo/"monster" words) to get familiar with the format.
 - **The Big Check** — a full 40-word mock screening check, split into two sections of 20 words each (pseudo-words first, then real words per section), matching the official booklet order.
-- **Paper year selector** — choose which official paper to practise (2026 · 2025 · 2024 · 2023 · 2022). Both Practice and The Big Check use the selected year's words; the choice is remembered between visits.
-- Word content and pronunciation hints are transcribed from the official DfE screening check materials for the **2022, 2023, 2024, 2025 and 2026** papers, including adult-facing hints for how to sound out each pseudo-word.
+- **Paper year selector** — choose which official paper to practise (2026 · 2025 · 2024 · 2023 · 2022 · 2019 · 2018 · 2017 · 2016 · 2015 · 2014 · 2013 · 2012 — no 2020/2021 papers exist, the check was cancelled nationally those two years for COVID-19). Both Practice and The Big Check use the selected year's words; the choice is remembered between visits.
+- Word content and pronunciation hints are transcribed from the official DfE screening check materials for **thirteen papers, 2012–2026** (excluding cancelled 2020/2021), including adult-facing hints for how to sound out each pseudo-word.
 - **"For grown-ups" guide** — a plain-language screen explaining how the check works, what counts as correct, the pass mark, and common marking mistakes to avoid.
 - **Monster word illustrations** — 10 cute creatures, rendered as inline SVG (no image assets), used to visually distinguish made-up "alien" words from real words.
 - **Monster sticker book** — completing The Big Check earns a random monster friend (a perfect 40/40 earns a bonus second one). The collection is shown on the home screen and is kept safe even if history is cleared. Practice runs don't earn stickers, keeping The Big Check special.
@@ -64,7 +64,7 @@ App-styled static pages (shared `article.css` on top of `styles.css`), each with
 breadcrumb, JSON-LD, canonical, internal links and a support CTA:
 1. `phonics-screening-check-guide.html` — pillar: *What is the phonics screening check?*
 2. `phonics-screening-check-practice.html` — *Practise online, free, no sign-up* (money page)
-3. `phonics-screening-check-past-papers.html` — hub with all five years' full word lists + deep links
+3. `phonics-screening-check-past-papers.html` — hub with all thirteen years' full word lists + deep links, plus the 2020/2021 cancellation note
 4. `phonics-screening-check-word-lists.html` — real vs alien words, full 2026 example list
 5. `phonics-screening-check-pass-mark.html` — the 32/40 threshold & results
 6. `what-if-my-child-doesnt-pass-phonics-screening-check.html` — the Year 2 retake, reassurance

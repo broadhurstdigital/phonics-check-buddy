@@ -45,112 +45,153 @@
      2. MONSTER SVGs — 10 cute, varied, inline, no assets
      --------------------------------------------------------- */
 
+  // Wonderword ink + shared face colours. Every Wobbler is drawn with a
+  // single fixed navy ink outline; pal[0] is the body fill and pal[1] is
+  // the antenna-bud accent. (pal[1] no longer sets the outline.)
+  var INK = '#22254B';
+  var PAPER = '#FFF7EC';
+  var BLUSH = '#FFB4A2';
+
   var MONSTER_PALETTES = [
-    ['#8bd450', '#4f8a2a'], // green
-    ['#ff5fa0', '#b8236a'], // pink
-    ['#8b5cf6', '#5b32b0'], // purple
-    ['#ffcc33', '#c98f00'], // yellow
-    ['#ff8a4c', '#c25321'], // orange
-    ['#41c7e8', '#1c7f9c'], // cyan
-    ['#5b7cff', '#2f47b8'], // blue
-    ['#f24e4e', '#a51f1f'], // red
-    ['#38d9a9', '#0f8f70'], // teal
-    ['#c084fc', '#7b2fc9']  // lilac
+    ['#FF6B4A', '#FFC53D'], // coral  · yellow bud
+    ['#2BB7C4', '#FF6B4A'], // teal   · coral bud
+    ['#FFC53D', '#12B886'], // yellow · green bud
+    ['#12B886', '#FFC53D'], // green  · yellow bud
+    ['#FF8AC2', '#7C6BFF'], // pink   · purple bud
+    ['#7C6BFF', '#FF6B4A'], // purple · coral bud
+    ['#5B8DEF', '#FFC53D'], // blue   · yellow bud
+    ['#FF9F5C', '#2BB7C4'], // orange · teal bud
+    ['#C7B3FF', '#FF6B4A'], // lilac  · coral bud
+    ['#3FD0E0', '#FFC53D']  // cyan   · yellow bud
   ];
 
-  function eye(cx, cy, r, pupilColor) {
-    pupilColor = pupilColor || '#2c2350';
-    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff" stroke="#2c2350" stroke-width="2"/>' +
-           '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.45) + '" fill="' + pupilColor + '"/>';
+  // The Asymmetry Law: every Wobbler has one large + one small eye set at
+  // DIFFERENT heights. eye() draws a white eye with the ink outline and an
+  // off-centre pupil; builders call it with mismatched r + cy.
+  function eye(cx, cy, r) {
+    var pr = Math.max(3.4, r * 0.44);
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff" stroke="' + INK + '" stroke-width="3.5"/>' +
+           '<circle cx="' + (cx + r * 0.16) + '" cy="' + (cy + r * 0.14) + '" r="' + pr + '" fill="' + INK + '"/>';
   }
 
-  // Each builder returns an SVG string (150x150 viewBox), given a fill/dark pair.
+  // Each builder returns an SVG string (150x150 viewBox). Signature is
+  // (f, bud): body fill + antenna-bud accent. Outline is always ink.
   var MONSTER_BUILDERS = [
-    // 0: round one-eyed
-    function (f, d) {
-      return '<circle cx="75" cy="82" r="52" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        '<path d="M40 40 L30 18 M110 40 L120 18" stroke="' + d + '" stroke-width="5" stroke-linecap="round" fill="none"/>' +
-        eye(75, 68, 16) +
-        '<path d="M50 100 Q75 122 100 100" stroke="' + d + '" stroke-width="4" fill="#fff"/>' +
-        '<circle cx="62" cy="103" r="3" fill="' + d + '"/><circle cx="88" cy="103" r="3" fill="' + d + '"/>';
+    // 0: round
+    function (f, bud) {
+      return '<ellipse cx="75" cy="90" rx="52" ry="47" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M90 46 Q99 24 111 18" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="113" cy="16" r="7" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<ellipse cx="75" cy="104" rx="27" ry="20" fill="' + PAPER + '" opacity=".92"/>' +
+        eye(60, 84, 18) + eye(99, 74, 9) +
+        '<circle cx="45" cy="102" r="7" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M62 108 Q78 122 92 106" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
-    // 1: spiky
-    function (f, d) {
-      return '<path d="M75 20 L82 42 L100 30 L92 50 L114 46 L98 62 L118 70 L96 72 L108 92 L86 82 L88 106 L72 90 L60 108 L58 84 L38 92 L52 70 L30 66 L52 54 L36 34 L58 44 Z" fill="' + f + '" stroke="' + d + '" stroke-width="3" stroke-linejoin="round"/>' +
-        eye(63, 66, 10) + eye(87, 66, 10) +
-        '<path d="M58 84 Q75 96 92 84" stroke="' + d + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    // 1: horned/spiky
+    function (f, bud) {
+      return '<circle cx="75" cy="84" r="48" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M45 52 L37 30 L60 48 Z" fill="' + f + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M74 44 L70 20 L90 42 Z" fill="' + f + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M100 48 Q110 30 120 26" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="122" cy="24" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<ellipse cx="75" cy="99" rx="24" ry="17" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(62, 80, 16) + eye(96, 72, 8.5) +
+        '<circle cx="48" cy="96" r="6.5" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M60 102 Q75 116 90 102" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
     // 2: blob with legs
-    function (f, d) {
-      return '<path d="M75 24 C42 24 30 58 32 84 C34 112 54 130 75 130 C96 130 116 112 118 84 C120 58 108 24 75 24 Z" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        '<rect x="55" y="128" width="10" height="16" rx="4" fill="' + f + '" stroke="' + d + '" stroke-width="3"/>' +
-        '<rect x="85" y="128" width="10" height="16" rx="4" fill="' + f + '" stroke="' + d + '" stroke-width="3"/>' +
-        eye(60, 74, 13) + eye(90, 74, 13) +
-        '<path d="M58 96 Q75 110 92 96" stroke="' + d + '" stroke-width="4" fill="#fff"/>' +
-        '<circle cx="66" cy="99" r="2.5" fill="' + d + '"/><circle cx="84" cy="99" r="2.5" fill="' + d + '"/>';
+    function (f, bud) {
+      return '<path d="M75 24 C42 24 30 58 32 84 C34 112 54 130 75 130 C96 130 116 112 118 84 C120 58 108 24 75 24Z" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<rect x="56" y="126" width="11" height="16" rx="5" fill="' + f + '" stroke="' + INK + '" stroke-width="4"/>' +
+        '<rect x="84" y="126" width="11" height="16" rx="5" fill="' + f + '" stroke="' + INK + '" stroke-width="4"/>' +
+        '<path d="M58 44 Q50 24 40 20" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="38" cy="18" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<ellipse cx="75" cy="100" rx="26" ry="19" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(61, 74, 17) + eye(96, 82, 9) +
+        '<circle cx="47" cy="98" r="7" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M60 104 Q76 118 92 104" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
     // 3: fluffy/furry
-    function (f, d) {
+    function (f, bud) {
       var spikes = '';
-      for (var i = 0; i < 16; i++) {
-        var ang = (i / 16) * Math.PI * 2;
-        var x1 = 75 + Math.cos(ang) * 46, y1 = 78 + Math.sin(ang) * 46;
-        var x2 = 75 + Math.cos(ang) * 60, y2 = 78 + Math.sin(ang) * 60;
-        spikes += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + d + '" stroke-width="6" stroke-linecap="round"/>';
+      for (var i = 0; i < 18; i++) {
+        var ang = (i / 18) * Math.PI * 2;
+        var x1 = 75 + Math.cos(ang) * 44, y1 = 80 + Math.sin(ang) * 44;
+        var x2 = 75 + Math.cos(ang) * 57, y2 = 80 + Math.sin(ang) * 57;
+        spikes += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
       }
       return spikes +
-        '<circle cx="75" cy="78" r="46" fill="' + f + '" stroke="' + d + '" stroke-width="3"/>' +
-        eye(60, 72, 12) + eye(90, 72, 9) +
-        '<path d="M62 92 Q75 100 88 92" stroke="' + d + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+        '<circle cx="75" cy="80" r="45" fill="' + f + '" stroke="' + INK + '" stroke-width="4"/>' +
+        '<path d="M90 44 Q99 26 110 22" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="112" cy="20" r="6" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<ellipse cx="75" cy="98" rx="23" ry="16" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(61, 76, 16) + eye(95, 68, 8.5) +
+        '<circle cx="48" cy="94" r="6.5" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M60 100 Q75 113 90 100" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
-    // 4: one-eyed tall alien with antennae
-    function (f, d) {
-      return '<line x1="60" y1="30" x2="52" y2="10" stroke="' + d + '" stroke-width="4" stroke-linecap="round"/>' +
-        '<line x1="90" y1="30" x2="98" y2="10" stroke="' + d + '" stroke-width="4" stroke-linecap="round"/>' +
-        '<circle cx="52" cy="8" r="5" fill="' + d + '"/><circle cx="98" cy="8" r="5" fill="' + d + '"/>' +
-        '<rect x="45" y="30" width="60" height="90" rx="30" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        eye(75, 68, 18) +
-        '<path d="M55 100 Q75 116 95 100" stroke="' + d + '" stroke-width="4" fill="#fff"/>';
+    // 4: tall alien
+    function (f, bud) {
+      return '<rect x="42" y="34" width="66" height="94" rx="30" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M60 36 Q52 16 40 12" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="38" cy="10" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<rect x="54" y="98" width="42" height="26" rx="12" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(62, 72, 17) + eye(94, 80, 8.5) +
+        '<circle cx="50" cy="98" r="6.5" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M60 106 Q75 118 90 106" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
     // 5: square friendly
-    function (f, d) {
-      return '<rect x="28" y="34" width="94" height="88" rx="26" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        '<path d="M40 40 L26 24 M110 40 L124 24" stroke="' + d + '" stroke-width="5" stroke-linecap="round" fill="none"/>' +
-        eye(58, 72, 13) + eye(92, 72, 13) +
-        '<path d="M50 96 Q75 118 100 96" stroke="' + d + '" stroke-width="4" fill="#fff"/>' +
-        '<path d="M58 96 L62 106 M66 98 L69 108 M84 98 L81 108 M92 96 L88 106" stroke="' + d + '" stroke-width="3" stroke-linecap="round"/>';
+    function (f, bud) {
+      return '<rect x="30" y="36" width="90" height="86" rx="26" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M58 38 Q52 18 42 14" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="40" cy="12" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<rect x="52" y="96" width="46" height="24" rx="11" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(58, 72, 17) + eye(94, 64, 9) +
+        '<circle cx="46" cy="94" r="6.5" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M56 98 Q75 118 96 98" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
-    // 6: wide mouth chomper
-    function (f, d) {
-      return '<path d="M28 70 Q28 24 75 24 Q122 24 122 70 Q122 110 96 112 L54 112 Q28 110 28 70 Z" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        eye(58, 58, 12) + eye(92, 58, 12) +
-        '<path d="M42 88 Q75 122 108 88" stroke="' + d + '" stroke-width="4" fill="#fff2f2"/>' +
-        '<path d="M52 92 L58 106 M68 96 L70 110 M82 96 L80 110 M98 92 L92 106" stroke="' + d + '" stroke-width="3" stroke-linecap="round"/>';
+    // 6: wide chomper
+    function (f, bud) {
+      return '<path d="M28 68 Q28 24 75 24 Q122 24 122 68 Q122 112 94 114 L56 114 Q28 112 28 68Z" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M92 40 Q102 22 114 18" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="116" cy="16" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<ellipse cx="75" cy="96" rx="26" ry="17" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(58, 60, 16) + eye(94, 52, 8.5) +
+        '<circle cx="44" cy="80" r="6.5" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M58 96 Q75 112 92 96" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
     // 7: tentacle waver
-    function (f, d) {
-      return '<path d="M30 100 Q20 80 34 70 M120 100 Q130 80 116 70" stroke="' + d + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="75" cy="80" rx="46" ry="40" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        eye(60, 74, 8) + eye(78, 68, 8) + eye(94, 76, 8) +
-        '<path d="M55 100 Q75 112 95 100" stroke="' + d + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    function (f, bud) {
+      return '<path d="M34 108 Q22 86 36 74 M116 108 Q128 86 114 74" stroke="' + INK + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="75" cy="82" rx="46" ry="40" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M90 46 Q99 28 110 24" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="112" cy="22" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<ellipse cx="75" cy="98" rx="23" ry="16" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(61, 78, 16) + eye(95, 70, 8.5) +
+        '<circle cx="48" cy="94" r="6.5" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M60 100 Q75 113 90 100" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
-    // 8: dotted friendly giant
-    function (f, d) {
-      return '<path d="M75 20 C40 20 30 55 34 90 C37 118 55 132 75 132 C95 132 113 118 116 90 C120 55 110 20 75 20 Z" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        '<circle cx="50" cy="60" r="5" fill="#fff" opacity=".55"/><circle cx="98" cy="50" r="4" fill="#fff" opacity=".55"/><circle cx="100" cy="95" r="5" fill="#fff" opacity=".55"/>' +
-        eye(62, 74, 12) + eye(90, 74, 12) +
-        '<path d="M56 98 Q75 116 96 98" stroke="' + d + '" stroke-width="4" fill="#fff"/>' +
-        '<path d="M64 98 L66 108 M86 98 L84 108" stroke="' + d + '" stroke-width="3" stroke-linecap="round"/>';
+    // 8: dotted giant
+    function (f, bud) {
+      return '<path d="M75 22 C42 22 32 56 34 90 C37 118 55 132 75 132 C95 132 113 118 116 90 C120 56 108 22 75 22Z" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M58 42 Q50 22 38 18" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="36" cy="16" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<circle cx="52" cy="60" r="5" fill="' + PAPER + '" opacity=".5"/><circle cx="100" cy="52" r="4" fill="' + PAPER + '" opacity=".5"/><circle cx="102" cy="96" r="5" fill="' + PAPER + '" opacity=".5"/>' +
+        '<ellipse cx="75" cy="102" rx="26" ry="19" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(62, 76, 17) + eye(96, 68, 9) +
+        '<circle cx="48" cy="98" r="7" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M60 104 Q76 118 92 104" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     },
     // 9: ear-flap cheerful
-    function (f, d) {
-      return '<ellipse cx="34" cy="72" rx="14" ry="20" fill="' + f + '" stroke="' + d + '" stroke-width="3"/>' +
-        '<ellipse cx="116" cy="72" rx="14" ry="20" fill="' + f + '" stroke="' + d + '" stroke-width="3"/>' +
-        '<circle cx="75" cy="76" r="48" fill="' + f + '" stroke="' + d + '" stroke-width="4"/>' +
-        '<path d="M58 34 L64 18 M92 34 L86 18" stroke="' + d + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-        eye(60, 70, 11) + eye(90, 70, 11) +
-        '<path d="M55 94 Q75 108 95 94" stroke="' + d + '" stroke-width="4" fill="#fff"/>' +
-        '<path d="M64 96 L60 106 M86 96 L90 106" stroke="' + d + '" stroke-width="3" stroke-linecap="round"/>';
+    function (f, bud) {
+      return '<ellipse cx="32" cy="74" rx="14" ry="20" fill="' + f + '" stroke="' + INK + '" stroke-width="4"/>' +
+        '<ellipse cx="118" cy="74" rx="14" ry="20" fill="' + f + '" stroke="' + INK + '" stroke-width="4"/>' +
+        '<circle cx="75" cy="78" r="48" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M90 40 Q100 20 112 16" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="114" cy="14" r="6.5" fill="' + bud + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<ellipse cx="75" cy="96" rx="25" ry="17" fill="' + PAPER + '" opacity=".9"/>' +
+        eye(60, 72, 17) + eye(94, 64, 9) +
+        '<circle cx="47" cy="92" r="6.5" fill="' + BLUSH + '" opacity=".85"/>' +
+        '<path d="M58 98 Q75 112 92 98" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     }
   ];
 
@@ -166,6 +207,31 @@
       palette: Math.floor(Math.random() * MONSTER_PALETTES.length)
     };
   }
+
+  /* ---------------------------------------------------------
+     2b. Inline UI icons (no emoji in controls / results)
+     --------------------------------------------------------- */
+
+  // Yellow star with ink outline — reward / praise / burst.
+  var ICON_STAR =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z" fill="#FFC53D" stroke="#22254B" stroke-width="2" stroke-linejoin="round"/></svg>';
+  // Ink star glyph — for the teal history lead-chip.
+  var ICON_STAR_INK =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z" fill="#22254B"/></svg>';
+  // Ink sun glyph — for the yellow practice lead-chip.
+  var ICON_SUN_INK =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#22254B"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2" stroke="#22254B" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  // Line clock — empty-history state.
+  var ICON_CLOCK =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#22254B" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="#22254B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Silhouette shapes for the sticker zero-state shelf.
+  var EMPTY_SILHOUETTES = [
+    '<svg viewBox="0 0 150 150"><circle cx="75" cy="80" r="46" fill="#22254B"/></svg>',
+    '<svg viewBox="0 0 150 150"><rect x="30" y="40" width="90" height="84" rx="28" fill="#22254B"/></svg>',
+    '<svg viewBox="0 0 150 150"><ellipse cx="75" cy="82" rx="50" ry="46" fill="#22254B"/></svg>',
+    '<svg viewBox="0 0 150 150"><path d="M75 30C40 30 32 62 34 92 36 118 54 130 75 130s39-12 41-38C118 62 110 30 75 30Z" fill="#22254B"/></svg>',
+    '<svg viewBox="0 0 150 150"><circle cx="75" cy="80" r="46" fill="#22254B"/></svg>'
+  ];
 
   /* ---------------------------------------------------------
      3. Small helpers
@@ -321,13 +387,9 @@
     $all('[data-screen]').forEach(function (el) {
       el.hidden = (el.id !== id);
     });
-    // Ko-fi widget must never appear during the check itself — hide it on
-    // the section-intro and card/play screens, show it everywhere else.
-    if (id === 'screen-card' || id === 'screen-intro') {
-      if (window.PCB_kofiHide) window.PCB_kofiHide();
-    } else {
-      if (window.PCB_kofiShow) window.PCB_kofiShow();
-    }
+    // Grain is switched OFF on the play screen so nothing competes with the
+    // reading word (body.playing::before { display:none }).
+    document.body.classList.toggle('playing', id === 'screen-card');
     window.scrollTo(0, 0);
   }
 
@@ -339,14 +401,25 @@
      6. Home screen
      --------------------------------------------------------- */
 
+  // Papers from this year onward are treated as "recent" and get the
+  // full-size chip treatment; anything older renders smaller/muted under
+  // a subtle "Older papers" divider so 13 chips still read as kid-simple
+  // on a 375px phone. Bump this if/when older papers get added again.
+  var RECENT_YEAR_CUTOFF = 2022;
+
   function renderYearChips() {
     var host = $('#yearChips');
     if (!host) return;
     host.innerHTML = '';
-    (DATA.years || []).forEach(function (year) {
+
+    var years = DATA.years || [];
+    var recent = years.filter(function (y) { return parseInt(y, 10) >= RECENT_YEAR_CUTOFF; });
+    var older = years.filter(function (y) { return parseInt(y, 10) < RECENT_YEAR_CUTOFF; });
+
+    function makeChip(year, older) {
       var chip = document.createElement('button');
       var selected = (year === App.year);
-      chip.className = 'year-chip' + (selected ? ' year-chip--selected' : '');
+      chip.className = 'year-chip' + (older ? ' year-chip--older' : '') + (selected ? ' year-chip--selected' : '');
       chip.type = 'button';
       chip.textContent = year;
       chip.setAttribute('aria-pressed', String(selected));
@@ -357,8 +430,19 @@
         renderYearChips();
         updateTestSubLabel();
       });
-      host.appendChild(chip);
-    });
+      return chip;
+    }
+
+    recent.forEach(function (year) { host.appendChild(makeChip(year, false)); });
+
+    if (older.length) {
+      var divider = document.createElement('span');
+      divider.className = 'year-chips-divider';
+      divider.textContent = 'Older papers';
+      divider.setAttribute('role', 'separator');
+      host.appendChild(divider);
+      older.forEach(function (year) { host.appendChild(makeChip(year, true)); });
+    }
   }
 
   function updateTestSubLabel() {
@@ -372,13 +456,26 @@
     if (!grid) return;
     var stickers = loadStickers();
     grid.innerHTML = '';
+    // Drop any zero-state block from a previous render before deciding.
+    var prevEmpty = grid.parentNode.querySelector('.sticker-empty');
+    if (prevEmpty) prevEmpty.remove();
 
     if (!stickers.length) {
       if (countEl) countEl.textContent = '';
-      var empty = document.createElement('p');
-      empty.className = 'sticker-empty';
-      empty.textContent = 'No monster friends yet — finish The Big Check to meet your first one!';
-      grid.appendChild(empty);
+      // Zero-state: a full-width dashed block with locked silhouettes +
+      // copy — rendered as a sibling of the grid so it never becomes a
+      // one-word-per-line grid item (the old wrap bug).
+      var empty = document.createElement('div');
+      empty.className = 'sticker-empty empty';
+      var silrow = '<div class="empty__silrow">';
+      for (var si = 0; si < EMPTY_SILHOUETTES.length; si++) {
+        silrow += '<div class="empty__sil">' + EMPTY_SILHOUETTES[si] + '</div>';
+      }
+      silrow += '</div>';
+      empty.innerHTML = silrow +
+        '<p class="empty__title">No monster friends yet</p>' +
+        '<p class="empty__sub">Finish The Big Check to meet your first monster friend. They’ll live here on your shelf.</p>';
+      grid.parentNode.insertBefore(empty, grid.nextSibling);
       return;
     }
 
@@ -417,18 +514,30 @@
     if (existingClear) existingClear.remove();
 
     if (!hist.length) {
-      var empty = document.createElement('p');
-      empty.className = 'history-empty';
-      empty.textContent = 'No attempts yet — try Practice to get started!';
+      var empty = document.createElement('div');
+      empty.className = 'history-empty empty';
+      empty.innerHTML =
+        '<div class="empty__icon">' + ICON_CLOCK + '</div>' +
+        '<p class="empty__title">No runs yet</p>' +
+        '<p class="empty__sub">No attempts yet — try Practice to get started!</p>';
       listEl.appendChild(empty);
       return;
     }
 
     hist.forEach(function (h) {
+      var isTest = (h.mode === 'test');
       var row = document.createElement('div');
       row.className = 'history-item';
+
+      var lead = document.createElement('span');
+      lead.className = 'history-item__lead ' + (isTest ? 'history-item__lead--test' : 'history-item__lead--practice');
+      lead.setAttribute('aria-hidden', 'true');
+      lead.innerHTML = isTest ? ICON_STAR_INK : ICON_SUN_INK;
+      row.appendChild(lead);
+
       var left = document.createElement('div');
-      var modeLabel = (h.mode === 'test' ? 'The Big Check' : 'Practice');
+      left.className = 'history-item__main';
+      var modeLabel = (isTest ? 'The Big Check' : 'Practice');
       // Older entries have no `year` — render them fine without it.
       if (h.year) modeLabel += ' · ' + h.year;
       left.innerHTML = '<div class="history-item__mode">' + modeLabel +
@@ -436,7 +545,7 @@
       row.appendChild(left);
       var score = document.createElement('div');
       score.className = 'history-item__score' + (h.mode === 'practice' ? ' history-item__score--practice' : '');
-      score.textContent = (h.mode === 'test') ? (h.score + ' / ' + h.total) : 'Done';
+      score.textContent = isTest ? (h.score + ' / ' + h.total) : 'Done';
       row.appendChild(score);
       listEl.appendChild(row);
     });
@@ -523,7 +632,7 @@
     var total = App.words.length;
     for (var i = 0; i < total; i++) {
       var dot = document.createElement('span');
-      dot.className = 'progress-dot' + (i < App.index ? ' filled' : '');
+      dot.className = 'progress-dot' + (i < App.index ? ' filled' : (i === App.index ? ' current' : ''));
       track.appendChild(dot);
     }
   }
@@ -596,12 +705,11 @@
     var stage = $('.stage');
     var burst = document.createElement('div');
     burst.className = 'burst';
-    var emoji = correct ? ['⭐', '✨', '🌟'] : ['👍'];
     var count = correct ? 10 : 0;
     for (var i = 0; i < count; i++) {
       var el = document.createElement('span');
       el.className = 'burst-star';
-      el.textContent = emoji[Math.floor(Math.random() * emoji.length)];
+      el.innerHTML = ICON_STAR;
       var angle = Math.random() * Math.PI * 2;
       var dist = 60 + Math.random() * 70;
       el.style.left = '50%';
@@ -779,9 +887,9 @@
     // encouraging and never reads as pass/fail.
     total = total || 40;
     var pct = score / total;
-    if (pct <= 19 / 40) return { text: 'Great trying! Keep practising', emoji: '💛' };
-    if (pct <= 31 / 40) return { text: 'So close! Brilliant effort', emoji: '🌟' };
-    return { text: 'Phonics superstar!', emoji: '🏆' };
+    if (pct <= 19 / 40) return { text: 'Great trying! Keep practising' };
+    if (pct <= 31 / 40) return { text: 'So close! Brilliant effort' };
+    return { text: 'Phonics superstar!' };
   }
 
   function renderEarnedStickers() {
@@ -810,7 +918,8 @@
   function renderResults(score, total) {
     var p = praiseFor(score, total);
     $('#resultsScore').textContent = score + ' / ' + total;
-    $('#resultsPraise').textContent = p.emoji + ' ' + p.text;
+    // Praise headline: inline SVG star + text (no emoji — finding 13).
+    $('#resultsPraise').innerHTML = ICON_STAR + '<span>' + p.text + '</span>';
     $('#resultsAdultNote').textContent = PASS_MARK_NOTE;
 
     var monsterHost = $('#resultsMonster');
@@ -904,7 +1013,7 @@
     canvas.style.height = window.innerHeight + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var colors = ['#ff6fa5', '#ffc93c', '#7c5cff', '#33d69f', '#3fb4ff'];
+    var colors = ['#FF6B4A', '#FFC53D', '#2BB7C4', '#12B886', '#22254B'];
     var pieces = [];
     var count = 90;
     for (var i = 0; i < count; i++) {
