@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#7c5cff">
+<title>Phonics Check Buddy</title>
+<meta name="description" content="A friendly practice buddy for the Year 1 phonics screening check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="screen" data-screen>
+    <header class="topbar topbar--home">
+      <button id="muteToggle" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+        <span class="icon-on" aria-hidden="true">🔊</span>
+        <span class="icon-off" aria-hidden="true">🔇</span>
+      </button>
+    </header>
+
+    <div class="home-hero">
+      <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
+      <h1 class="app-title">Phonics Check<br><span>Buddy</span></h1>
+      <p class="app-subtitle">Practise reading real and made-up words, ready for the Year 1 check!</p>
+    </div>
+
+    <div class="home-actions">
+      <button class="big-btn big-btn--practice" data-action="start-practice">
+        <span class="big-btn__emoji" aria-hidden="true">🌈</span>
+        <span class="big-btn__label">Practice</span>
+        <span class="big-btn__sub">8 warm-up words</span>
+      </button>
+      <button class="big-btn big-btn--test" data-action="start-test">
+        <span class="big-btn__emoji" aria-hidden="true">🏆</span>
+        <span class="big-btn__label">The Big Check</span>
+        <span class="big-btn__sub">40 words, just like school</span>
+      </button>
+    </div>
+
+    <div class="home-history" id="homeHistory">
+      <h2 class="section-heading">Your history</h2>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </section>
+
+  <!-- SECTION INTRO SCREEN -->
+  <section id="screen-intro" class="screen" data-screen hidden>
+    <div class="intro-card">
+      <div class="intro-monsters" id="introMonsters" aria-hidden="true"></div>
+      <h2 id="introTitle" class="intro-title">Section 1</h2>
+      <p id="introSubtitle" class="intro-subtitle">Get ready to meet some tricky words and some funny monster words!</p>
+      <button class="pill-btn pill-btn--go" id="introGoBtn">Let's go!</button>
+    </div>
+  </section>
+
+  <!-- CARD / PLAY SCREEN -->
+  <section id="screen-card" class="screen" data-screen hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="quitBtn" aria-label="Quit and go home">✕</button>
+      <div class="progress-track" id="progressTrack" role="img" aria-label="Progress"></div>
+      <button class="icon-btn" id="muteToggle2" aria-label="Toggle sound" aria-pressed="false">
+        <span class="icon-on" aria-hidden="true">🔊</span>
+        <span class="icon-off" aria-hidden="true">🔇</span>
+      </button>
+    </header>
+
+    <div class="stage">
+      <div class="word-card" id="wordCard">
+        <button class="hint-btn" id="hintBtn" aria-label="Show pronunciation hint for adult" hidden>?</button>
+        <div class="card-monster" id="cardMonster" aria-hidden="true"></div>
+        <p class="word-text" id="wordText"></p>
+        <p class="word-kind" id="wordKind"></p>
+      </div>
+
+      <div class="hint-popover" id="hintPopover" hidden>
+        <p id="hintText"></p>
+        <button class="pill-btn pill-btn--small" id="hintCloseBtn">Got it</button>
+      </div>
+
+      <p class="encourage" id="encourageMsg" aria-live="polite"></p>
+    </div>
+
+    <footer class="mark-bar">
+      <button class="undo-link" id="undoBtn" hidden>↺ Undo last mark</button>
+      <div class="mark-buttons">
+        <button class="mark-btn mark-btn--wrong" id="markWrongBtn" aria-label="Mark incorrect">
+          <span aria-hidden="true">✗</span>
+        </button>
+        <button class="mark-btn mark-btn--correct" id="markCorrectBtn" aria-label="Mark correct">
+          <span aria-hidden="true">✓</span>
+        </button>
+      </div>
+      <p class="adult-hint">Adult marks here — child just reads the word</p>
+    </footer>
+  </section>
+
+  <!-- PRACTICE DONE SCREEN -->
+  <section id="screen-practicedone" class="screen" data-screen hidden>
+    <div class="intro-card">
+      <div class="intro-monsters" id="practiceDoneMonsters" aria-hidden="true"></div>
+      <h2 class="intro-title">You're ready! 🌟</h2>
+      <p class="intro-subtitle">Great warm-up! Whenever you're ready, try The Big Check.</p>
+      <button class="pill-btn pill-btn--go" data-action="go-home">Back home</button>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="screen-results" class="screen" data-screen hidden>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <div class="results-wrap">
+      <div class="results-monster" id="resultsMonster" aria-hidden="true"></div>
+      <h2 class="results-score" id="resultsScore">0 / 40</h2>
+      <p class="results-praise" id="resultsPraise"></p>
+      <p class="results-adultnote" id="resultsAdultNote"></p>
+
+      <button class="pill-btn pill-btn--outline" id="toggleReviewBtn" aria-expanded="false">Show adult review</button>
+
+      <div class="review-panel" id="reviewPanel" hidden>
+        <div class="review-summary" id="reviewSummary"></div>
+        <div id="reviewSections"></div>
+        <div class="review-misses" id="reviewMisses"></div>
+      </div>
+
+      <div class="results-actions">
+        <button class="pill-btn pill-btn--go" data-action="go-home">Back home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIT CONFIRM MODAL -->
+  <div class="modal-overlay" id="quitModal" hidden>
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="quitModalTitle">
+      <h3 id="quitModalTitle">Leave this check?</h3>
+      <p>Your progress on this attempt won't be saved.</p>
+      <div class="modal-actions">
+        <button class="pill-btn pill-btn--outline" id="quitCancelBtn">Keep going</button>
+        <button class="pill-btn pill-btn--danger" id="quitConfirmBtn">Yes, quit</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
