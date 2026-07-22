@@ -1278,3 +1278,12 @@ button:focus-visible, a:focus-visible {
 /* Equal visual weight — refusing is as easy as accepting (GDPR). */
 .consent-btn--ok { background: var(--green); color: var(--ink); }
 .consent-btn--no { background: var(--paper); color: var(--ink); }
+
+/* Floating Ko-fi overlay widget — hidden mid-check so nothing distracts
+   a child (app.js toggles body.kofi-hidden via PCB_kofiHide/PCB_kofiShow). */
+body.kofi-hidden .floatingchat-container-wrap,
+body.kofi-hidden [id^="kofiwidget"],
+body.kofi-hidden [id*="kofi-widget-overlay"],
+body.kofi-hidden .floating-chat-kofi-popup-iframe {
+  display: none !important;
+}

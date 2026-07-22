@@ -394,6 +394,13 @@
     // Grain is switched OFF on the play screen so nothing competes with the
     // reading word (body.playing::before { display:none }).
     document.body.classList.toggle('playing', id === 'screen-card');
+    // Keep the floating Ko-fi widget out of the way of a child mid-check —
+    // hide it on the section-intro and card/play screens, show it everywhere else.
+    if (id === 'screen-card' || id === 'screen-intro') {
+      if (window.PCB_kofiHide) window.PCB_kofiHide();
+    } else {
+      if (window.PCB_kofiShow) window.PCB_kofiShow();
+    }
     window.scrollTo(0, 0);
   }
 
