@@ -183,7 +183,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; } legend { fon
 /* ---- Small screens ---- */
 @media (max-width: 1080px) { .papers { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
 @media (max-width: 820px) {
-  .bar { flex-wrap: wrap; gap: 0 10px; padding-inline: 16px; } .tabs { order: 3; width: 100%; justify-content: space-between; } .tabs a { padding: 13px 0; flex: 1; text-align: center; font-size: 15px; }
+  .bar { flex-wrap: wrap; gap: 8px 10px; padding-inline: 16px; } .tabs { order: 3; width: 100%; justify-content: space-between; } .tabs a { padding: 13px 0; flex: 1; text-align: center; font-size: 15px; }
   .hero { grid-template-columns: minmax(0, 1fr); padding: 26px 18px 150px; gap: 30px; min-height: 0; } .hero-card { width: min(78%, 290px); } #heroWord { font-size: 52px; } .hero-crowd span:nth-child(n+6) { display: none; } .hero-crowd { bottom: 36px; } .returning .hero-card { display: none; }
   .act { width: 100%; } .how-row { grid-template-columns: minmax(0, 1fr); gap: 18px; } .how-row--flip .how-pic { order: 0; } .schools-band { flex-direction: column; align-items: flex-start; padding: 28px 24px; } .isle, .isle:nth-child(n) { grid-column: 1/-1; } .block { padding-inline: 18px; } .page { padding-inline: 16px; }
 }
