@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#FFF7EC">
-<title>Free Phonics Screening Check Practice — Phonics Check Buddy</title>
-<meta name="description" content="Free, no-login practice for the Year 1 phonics screening check. Real words and alien (pseudo) words from the official 2012–2026 papers, marked as you go. Made by a UK parent.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7FD3E6">
+<title>Free phonics screening check practice: 13 official papers</title>
+<meta name="description" content="Run the Year 1 phonics screening check at home with every official paper from 2012 to 2026, then practise the sounds your child finds tricky. Free, no sign-up.">
 <link rel="canonical" href="https://phonicsscreening.co.uk/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -13,16 +13,19 @@
 <meta property="og:title" content="Free Phonics Screening Check Practice — Phonics Check Buddy">
 <meta property="og:description" content="Free, no-login practice for the Year 1 phonics screening check, using the official 2012–2026 papers. Nothing is paywalled.">
 <meta property="og:url" content="https://phonicsscreening.co.uk/">
-<meta property="og:image" content="https://phonicsscreening.co.uk/og-image.svg">
+<meta property="og:image" content="https://phonicsscreening.co.uk/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Phonics Screening Check Practice — Phonics Check Buddy">
 <meta name="twitter:description" content="Free, no-login Year 1 phonics screening check practice using the official 2012–2026 papers.">
-<meta name="twitter:image" content="https://phonicsscreening.co.uk/og-image.svg">
+<meta name="twitter:image" content="https://phonicsscreening.co.uk/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,12 +72,12 @@
     {
       "@type": "Question",
       "name": "What is the phonics screening check pass mark?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The threshold is set nationally each year and has been 32 out of 40 in recent years. Children who do not meet it get another go in Year 2. It is a snapshot of decoding at one moment, not a judgement of overall reading." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The threshold was 31 out of 40 in 2026. It was 32 in every year before that. It is set after each check, so nobody knows the 2027 mark until Monday 28 June 2027. Children who do not meet it take the check again in Year 2. It is a snapshot of decoding at one moment, not a judgement of overall reading." }
     },
     {
       "@type": "Question",
       "name": "What counts as a correct answer?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Reading the whole word straight off, or sounding it out and blending it correctly, both count. Regional accents are fine, and a self-correction still counts. For alien words, more than one pronunciation can be accepted." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Reading the whole word straight off, or sounding it out and then saying the whole word, both count. Sounding out without saying the word does not. Regional accents are fine, and a self-correction still counts. For alien words, more than one pronunciation can be accepted." }
     },
     {
       "@type": "Question",
@@ -86,258 +89,279 @@
 </script>
 </head>
 <body>
-<div id="app" class="app">
+<div id="world"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- HOME SCREEN -->
-  <section id="screen-home" class="screen" data-screen>
-    <header class="topbar topbar--home">
-      <button id="muteToggle" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
-        <span class="icon-on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path class="i-stroke" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="i-fine" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></svg></span>
-        <span class="icon-off" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path class="i-stroke" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="i-fine" d="M17 9l5 6M22 9l-5 6"/></svg></span>
-      </button>
-    </header>
+<header class="bar">
+  <a class="brand" href="#home">Phonics Check Buddy</a>
+  <nav class="tabs" aria-label="Main">
+    <a href="#home">Play</a><a href="#sounds">Sound map</a><a href="#monsters">Monsters</a><a href="#grown-ups">Grown-ups</a>
+  </nav>
+  <button class="round" data-do="mute" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+</header>
 
-    <div class="home-hero">
-      <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
-      <h1 class="app-title">Phonics Check<br><span>Buddy</span></h1>
-      <p class="app-subtitle">Practise reading real and made-up words, ready for the Year 1 check!</p>
+<main id="main">
+
+<!-- Home -->
+<section id="screen-home" class="screen" data-screen>
+  <div class="hero">
+    <div class="hero-copy">
+      <div id="readers" class="readers" hidden></div>
+      <h1 id="heroTitle" tabindex="-1">Phonics screening check practice</h1>
+      <p id="heroText">Run a real Year 1 check at home with the official papers. Your child reads, you mark, and the app shows which sounds to practise next.</p>
+      <div id="heroActions" class="acts"></div>
+      <p class="hero-free">Free, with no sign-up and no adverts.</p>
     </div>
-
-    <div class="home-actions">
-      <button class="big-btn big-btn--practice" data-action="start-practice">
-        <span class="big-btn__emoji" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="34" height="34"><circle cx="12" cy="12" r="4.5" fill="#FFC53D" stroke="#22254B" stroke-width="2"/><path class="i-fine" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></span>
-        <span class="big-btn__label">Practice</span>
-        <span class="big-btn__sub">8 warm-up words</span>
-      </button>
-      <button class="big-btn big-btn--test" data-action="start-test">
-        <span class="big-btn__emoji" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="34" height="34"><path d="M12 2c3 2.5 4.5 6 4.5 9.5L15 15H9l-1.5-3.5C7.5 8 9 4.5 12 2z" fill="#2BB7C4" stroke="#22254B" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9" r="1.7" fill="#fff" stroke="#22254B" stroke-width="1.4"/><path class="i-fine" d="M9 16l-2 4 3-1.3M15 16l2 4-3-1.3"/></svg></span>
-        <span class="big-btn__label">The Big Check</span>
-        <span class="big-btn__sub" id="testSubLabel">40 words · 2026 paper</span>
-      </button>
-    </div>
-
-    <div class="home-years">
-      <span class="home-years__label" id="yearChipsLabel">Choose a paper</span>
-      <div class="year-chips" id="yearChips" role="group" aria-labelledby="yearChipsLabel"></div>
-    </div>
-
-    <div class="home-guide-link">
-      <button class="text-link-btn" data-action="open-guide"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" class="i-stroke"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21.5V5.5z"/></svg> For grown-ups: how the check works</button>
-      <a class="text-link-btn" href="support.html"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path class="i-stroke" d="M5 10h12v4a5 5 0 0 1-10 0v-4z"/><path class="i-fine" d="M17 11h2.5a2.5 2.5 0 0 1 0 5H17M8 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/></svg> Support the app</a>
-    </div>
-
-    <div class="home-stickers" id="homeStickers">
-      <h2 class="section-heading">Monster friends</h2>
-      <p class="sticker-count" id="stickerCount"></p>
-      <div id="stickerGrid" class="sticker-grid"></div>
-    </div>
-
-    <div class="home-history" id="homeHistory">
-      <h2 class="section-heading">Your history</h2>
-      <div id="historyList" class="history-list"></div>
-    </div>
-
-    <nav class="home-guides" aria-label="Guides for parents">
-      <h2 class="section-heading">Guides for parents</h2>
-      <ul class="guides-list">
-        <li><a href="articles/phonics-screening-check-guide.html">What is the phonics screening check?</a></li>
-        <li><a href="articles/phonics-screening-check-practice.html">Practise online, free (no sign-up)</a></li>
-        <li><a href="articles/phonics-screening-check-past-papers.html">Past papers 2012–2026</a></li>
-        <li><a href="articles/phonics-screening-check-word-lists.html">Word lists: real &amp; alien words</a></li>
-        <li><a href="articles/phonics-screening-check-pass-mark.html">Pass mark &amp; what results mean</a></li>
-        <li><a href="articles/what-if-my-child-doesnt-pass-phonics-screening-check.html">If your child doesn’t pass</a></li>
-        <li><a href="articles/how-to-help-your-child-with-phonics.html">How to help at home</a></li>
-        <li><a href="articles/phonics-screening-check-2026.html">Phonics screening check 2026</a></li>
-      </ul>
-    </nav>
-
-    <footer class="site-footer">
-      Free forever · Nothing is paywalled ·
-      <a href="support.html">Support us</a> ·
-      <a href="privacy.html">Privacy</a> ·
-      <button type="button" class="footer-link" data-cookies>Cookies</button>
-    </footer>
-  </section>
-
-  <!-- FOR GROWN-UPS GUIDE SCREEN -->
-  <section id="screen-guide" class="screen" data-screen hidden>
-    <header class="topbar">
-      <button class="icon-btn" data-action="go-home" aria-label="Back home"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" class="i-stroke"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h2 class="topbar-title">For grown-ups</h2>
-      <span class="icon-btn icon-btn--spacer" aria-hidden="true"></span>
-    </header>
-
-    <div class="guide-wrap">
-      <div class="guide-card">
-        <h1 class="guide-title">How the check works</h1>
-
-        <h3>What the check is</h3>
-        <ul>
-          <li>40 words in total, split into two sections of 20.</li>
-          <li>Half are real words (like "clip" or "chess") and half are made-up "alien" words, shown with a little monster picture so your child knows it isn't a real word.</li>
-          <li>It happens in June, in Year 1 (usually age 5–6).</li>
-          <li>It's done one-to-one with a teacher and only takes a few minutes.</li>
-        </ul>
-
-        <h3>How to run it at home</h3>
-        <ul>
-          <li>Show your child one word at a time and ask them to read it aloud.</li>
-          <li>There's no need to rush — let them take their time sounding it out.</li>
-          <li>Sounding out each letter/sound and then blending it into the word ("c-l-i-p… clip") is exactly what's expected, not a sign of struggling.</li>
-          <li>If they get stuck, gently move on to the next word rather than giving the answer.</li>
-          <li>Keep it light and low-pressure — no clock-watching, and stop if it stops being fun.</li>
-        </ul>
-
-        <h3>What counts as correct</h3>
-        <ul>
-          <li>Reading the whole word straight off, or sounding it out and then blending it correctly, both count as correct.</li>
-          <li>Regional accents are absolutely fine — the check accepts them.</li>
-          <li>For made-up words, more than one pronunciation can be right — tap the ? on any monster word to see the accepted pronunciations from the official guidance.</li>
-          <li>If your child reads it wrong then corrects themselves, that still counts as correct.</li>
-          <li>One thing that counts as <strong>incorrect</strong>: turning a made-up word into a similar real word (e.g. reading "jair" as "chair") — the sounds have to match the letters.</li>
-        </ul>
-
-        <h3>The pass mark and what results mean</h3>
-        <ul>
-          <li>The threshold in recent years has been around 32 out of 40 (it's set nationally each year).</li>
-          <li>Children who don't meet it get another go in Year 2.</li>
-          <li>This is just a snapshot of decoding skills at one point in time, not a judgment of your child's reading — plenty of children who don't pass first time catch up quickly.</li>
-        </ul>
-
-        <h3>Common marking mistakes to avoid</h3>
-        <ul>
-          <li>Marking a word wrong just because your child sounded it out slowly — slow-but-correct blending still counts.</li>
-          <li>Being thrown by an accent and marking a normal regional pronunciation as wrong.</li>
-          <li>Not realising there's more than one acceptable way to say a made-up word — check the ? hint before marking.</li>
-          <li>Treating a self-correction as a mistake — the corrected final answer is what counts.</li>
-        </ul>
-
-        <p class="guide-source">Pronunciation hints for the monster words come from the official DfE phonics screening check scoring guidance.</p>
-        <p class="guide-disclaimer">This is an unofficial practice tool for family use and is not affiliated with the UK Department for Education or the official phonics screening check.</p>
-
-        <p class="guide-support">Phonics Check Buddy is free for everyone and nothing is ever paywalled. If it’s useful to your family, you can <a href="support.html">support the app</a> — donations just help keep it running.</p>
-
-        <div class="guide-actions">
-          <button class="pill-btn pill-btn--go" data-action="go-home">Back home</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION INTRO SCREEN -->
-  <section id="screen-intro" class="screen" data-screen hidden>
-    <div class="intro-card">
-      <div class="intro-monsters" id="introMonsters" aria-hidden="true"></div>
-      <h2 id="introTitle" class="intro-title">Section 1</h2>
-      <p id="introSubtitle" class="intro-subtitle">Get ready to meet some tricky words and some funny monster words!</p>
-      <button class="pill-btn pill-btn--go" id="introGoBtn">Let's go!</button>
-    </div>
-  </section>
-
-  <!-- CARD / PLAY SCREEN -->
-  <section id="screen-card" class="screen" data-screen hidden>
-    <header class="topbar">
-      <button class="icon-btn" id="quitBtn" aria-label="Quit and go home"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" class="i-stroke"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="progress-track" id="progressTrack" role="img" aria-label="Progress"></div>
-      <button class="icon-btn" id="muteToggle2" aria-label="Toggle sound" aria-pressed="false">
-        <span class="icon-on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path class="i-stroke" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="i-fine" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></svg></span>
-        <span class="icon-off" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path class="i-stroke" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="i-fine" d="M17 9l5 6M22 9l-5 6"/></svg></span>
-      </button>
-    </header>
-
-    <div class="stage">
-      <div class="word-card" id="wordCard">
-        <button class="hint-btn" id="hintBtn" aria-label="Show pronunciation hint for adult" hidden>?</button>
-        <div class="card-monster" id="cardMonster" aria-hidden="true"></div>
-        <p class="word-text" id="wordText"></p>
-        <p class="word-kind" id="wordKind"></p>
-      </div>
-
-      <div class="hint-popover" id="hintPopover" hidden>
-        <p id="hintText"></p>
-        <button class="pill-btn pill-btn--small" id="hintCloseBtn">Got it</button>
-      </div>
-
-      <p class="encourage" id="encourageMsg" aria-live="polite"></p>
-    </div>
-
-    <footer class="mark-bar">
-      <button class="undo-link" id="undoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" class="i-stroke"><path d="M4 8h10a5 5 0 0 1 0 10H8"/><path d="M7 4L3 8l4 4"/></svg> Undo last mark</button>
-      <div class="mark-buttons">
-        <button class="mark-btn mark-btn--wrong" id="markWrongBtn" aria-label="Mark incorrect">
-          <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="28" height="28"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
-        </button>
-        <button class="mark-btn mark-btn--correct" id="markCorrectBtn" aria-label="Mark correct">
-          <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="28" height="28"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-      </div>
-      <p class="adult-hint">Adult marks here — child just reads the word</p>
-    </footer>
-  </section>
-
-  <!-- PRACTICE DONE SCREEN -->
-  <section id="screen-practicedone" class="screen" data-screen hidden>
-    <div class="intro-card">
-      <div class="intro-monsters" id="practiceDoneMonsters" aria-hidden="true"></div>
-      <h2 class="intro-title">You're ready! <svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z" fill="#FFC53D" stroke="#22254B" stroke-width="2" stroke-linejoin="round"/></svg></h2>
-      <p class="intro-subtitle">Great warm-up! Whenever you're ready, try The Big Check.</p>
-      <button class="pill-btn pill-btn--go" data-action="go-home">Back home</button>
-    </div>
-  </section>
-
-  <!-- RESULTS SCREEN -->
-  <section id="screen-results" class="screen" data-screen hidden>
-    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
-    <div class="results-wrap">
-      <div class="results-monster" id="resultsMonster" aria-hidden="true"></div>
-      <h2 class="results-score" id="resultsScore">0 / 40</h2>
-      <p class="results-praise" id="resultsPraise"></p>
-
-      <div class="results-stickers" id="resultsStickers" hidden>
-        <p class="results-stickers__title" id="resultsStickersTitle">New monster friend!</p>
-        <div class="results-stickers__grid" id="resultsStickersGrid"></div>
-      </div>
-
-      <p class="results-adultnote" id="resultsAdultNote"></p>
-
-      <button class="pill-btn pill-btn--outline" id="toggleReviewBtn" aria-expanded="false">Show adult review</button>
-
-      <div class="review-panel" id="reviewPanel" hidden>
-        <div class="review-summary" id="reviewSummary"></div>
-        <div id="reviewSections"></div>
-        <div class="review-misses" id="reviewMisses"></div>
-      </div>
-
-      <div class="support-card">
-        <h3 class="support-card__title">Did this help your family?</h3>
-        <p class="support-card__body">Phonics Check Buddy is free for everyone, always. If you’d like to support it, a small donation to keep it running means the world.</p>
-        <a class="pill-btn pill-btn--kofi" href="https://ko-fi.com/martinbroadhurst" target="_blank" rel="noopener" data-kofi><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path class="i-stroke" d="M5 10h12v4a5 5 0 0 1-10 0v-4z"/><path class="i-fine" d="M17 11h2.5a2.5 2.5 0 0 1 0 5H17M8 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/></svg> Support us on Ko-fi</a>
-        <p class="support-card__note">Everything here is free — donations never unlock anything, because there’s nothing locked.</p>
-      </div>
-
-      <div class="results-actions">
-        <button class="pill-btn pill-btn--go" data-action="go-home">Back home</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUIT CONFIRM MODAL -->
-  <div class="modal-overlay" id="quitModal" hidden>
-    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="quitModalTitle">
-      <h3 id="quitModalTitle">Leave this check?</h3>
-      <p>Your progress on this attempt won't be saved.</p>
-      <div class="modal-actions">
-        <button class="pill-btn pill-btn--outline" id="quitCancelBtn">Keep going</button>
-        <button class="pill-btn pill-btn--danger" id="quitConfirmBtn">Yes, quit</button>
-      </div>
-    </div>
+    <button class="hero-card" data-do="hero-next" aria-label="Meet another monster">
+      <span id="heroMonster"></span><span id="heroWord"></span><span class="hero-tap">Tap to meet another monster</span>
+    </button>
+    <div id="heroCrowd" class="hero-crowd" aria-hidden="true"></div>
   </div>
 
-</div>
+  <div class="ground">
+    <p id="countdown" class="countdown" hidden></p>
+
+    <section id="pastChecks" class="block" hidden>
+      <h2>Checks so far</h2>
+      <ul id="pastList" class="past"></ul>
+    </section>
+
+    <section class="block">
+      <h2>Choose a paper</h2>
+      <p class="sub">Every official paper from 2012 to 2026, word for word. There were none in 2020 and 2021, when the check was cancelled.</p>
+      <div id="papers" class="papers"></div>
+    </section>
+
+    <section class="block how">
+      <h2>What makes this different from a word list</h2>
+      <div class="how-row">
+        <div class="how-pic how-pic--sounds" id="howSounds"></div>
+        <div><h3>It finds the sounds behind a missed word</h3><p>A child who misses ‘yurp’ may only need help with ‘ur’. Tap the tricky part of each missed word and the app builds a short quest from real papers around those sounds.</p></div>
+      </div>
+      <div class="how-row how-row--flip">
+        <div class="how-pic how-pic--mon" id="howMon"></div>
+        <div><h3>Each alien word is a monster to find</h3><p>In the check, made-up words come with an alien picture. Here every one of the 261 has its own monster, and the word is its name. Read it to find it. Missed ones hide until a later quest.</p></div>
+      </div>
+      <div class="how-row">
+        <div class="how-pic how-pic--tv" id="howTv"></div>
+        <div><h3>Your child sees the word, and you see the marking</h3><p>Send the word to a TV or a second screen and keep the ticks and pronunciation notes on yours. During a full check the app never shows your child what was right or wrong, which is how teachers run it.</p></div>
+      </div>
+    </section>
+
+    <section class="block schools-band">
+      <div><h2>Teaching Year 1 or Year 2?</h2><p>Class Check runs practice checks for a whole class and groups pupils by the sounds they need. Pupil data stays on your computer.</p></div>
+      <div class="band-links"><a class="btn" href="class.html">Open Class Check</a><a class="btn btn--line" href="schools.html">See how it works</a></div>
+    </section>
+
+    <nav class="block" aria-label="Guides for parents">
+      <h2>Guides for parents</h2>
+      <ul class="guides">
+        <li><a href="articles/phonics-screening-check-guide.html">What the phonics screening check is</a></li>
+        <li><a href="articles/phonics-screening-check-2027.html">Dates for the 2027 check</a></li>
+        <li><a href="articles/phonics-screening-check-pass-mark.html">The pass mark, and why it changed</a></li>
+        <li><a href="articles/how-to-help-your-child-with-phonics.html">How to help at home</a></li>
+        <li><a href="articles/what-if-my-child-doesnt-pass-phonics-screening-check.html">If your child doesn’t pass</a></li>
+        <li><a href="articles/phonics-screening-check-past-papers.html">Past papers from 2012 to 2026</a></li>
+        <li><a href="articles/phonics-screening-check-word-lists.html">Real and alien word lists</a></li>
+        <li><a href="articles/phonics-screening-check-practice.html">How to practise online</a></li>
+      </ul>
+    </nav>
+    <footer class="foot">
+      <p>Made by Broadhurst Digital Limited. An unofficial practice tool, not connected with the Department for Education.</p>
+      <p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+      <p><a href="schools.html">For schools</a> <a href="support.html">Leave a tip</a> <a href="privacy.html">Privacy</a> <button type="button" class="link" data-cookies>Cookies</button></p>
+    </footer>
+  </div>
+</section>
+
+<!-- Ready -->
+<section id="screen-ready" class="screen centre" data-screen hidden>
+  <div class="panel">
+    <div id="readyMon" class="trio" aria-hidden="true"></div>
+    <h1 id="readyTitle" tabindex="-1" data-focus>Ready?</h1>
+    <p id="readyText"></p>
+    <button class="btn btn--big" data-do="ready-go">Let’s go</button>
+    <div class="ready-opts">
+      <button class="link" data-do="second"><span data-second-state>Use a second screen</span></button>
+      <label id="plainRow" class="check-row"><input type="checkbox" id="plainOpt"> Plain background, like the school paper</label>
+    </div>
+  </div>
+</section>
+
+<!-- Play -->
+<section id="screen-play" class="screen play" data-screen hidden>
+  <div class="play-top">
+    <button class="round" data-do="quit" aria-label="Stop or pause"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="trail" class="trail" aria-hidden="true"><i></i><span id="trailBuddy"></span></div>
+    <span id="count" class="count"></span>
+    <button class="round" data-do="mute" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+  </div>
+  <div class="stage">
+    <p class="console-note">Your child’s screen is showing this word</p>
+    <div id="card" class="card">
+      <div id="cardMon" class="card-mon"></div>
+      <p id="cardWord" class="card-word" aria-live="polite"></p>
+      <p id="cardKind" class="card-kind"></p>
+    </div>
+    <p id="hint" class="hint" hidden><b>For the grown-up</b> <span id="hintText"></span></p>
+  </div>
+  <div class="adult">
+    <p id="coach" class="coach" hidden>Ask your child to read the word out loud. If the whole word is right, tap ‘Read it’. Sounding it out first is fine.</p>
+    <div id="markBar" class="marks">
+      <button id="undo" class="side" data-do="undo" hidden>Undo</button>
+      <button class="mark mark--no" data-do="no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>Not yet</button>
+      <button class="mark mark--yes" data-do="yes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5L19.5 7"/></svg>Read it</button>
+      <button class="side" data-do="hint">Say it?</button>
+    </div>
+    <div id="helpBar" class="marks" hidden>
+      <p class="help-text">Say each sound together, then the whole word.</p>
+      <button id="helpNext" class="btn btn--big" data-do="helped">Next word</button>
+    </div>
+  </div>
+</section>
+
+<!-- Halfway -->
+<section id="screen-half" class="screen centre" data-screen hidden>
+  <div class="panel">
+    <div id="halfMon" class="trio" aria-hidden="true"></div>
+    <h1 tabindex="-1" data-focus>Halfway there!</h1>
+    <p>20 words read. Have a stretch, then meet the next lot.</p>
+    <button class="btn btn--big" data-do="half-go">Keep going</button>
+    <div class="ready-opts"><button class="link" data-do="undo">Change the last mark</button></div>
+  </div>
+</section>
+
+<!-- Campfire -->
+<section id="screen-camp" class="screen camp" data-screen hidden>
+  <h1 id="campTitle" tabindex="-1" data-focus></h1>
+  <p id="campText"></p>
+  <div id="campMon" class="campfire"></div>
+  <div class="camp-acts">
+    <button class="btn btn--big" data-do="report">Grown-ups: see the results</button>
+    <button class="link" data-do="camp-fix">Change the last mark</button>
+  </div>
+</section>
+
+<!-- Report -->
+<section id="screen-report" class="screen page" data-screen hidden>
+  <div class="sheet report">
+    <p id="repWho" class="rep-who"></p>
+    <h1 id="repScore" tabindex="-1" data-focus></h1>
+    <div id="repLine" class="rep-line"><i></i><u></u></div>
+    <p id="repNote"></p>
+    <div id="repSplit" class="rep-split"></div>
+    <p id="repGap"></p>
+    <h2>Sounds to practise next</h2>
+    <div id="repNext" class="rep-next"></div>
+    <button id="repQuest" class="btn btn--big" data-do="quest">Start a sound quest</button>
+    <h2>Words to look at again</h2>
+    <p id="missHelp">Tap the part that was tricky. The practice list above changes as you do.</p>
+    <ul id="repMiss" class="miss"></ul>
+    <div class="rep-foot">
+      <button class="btn btn--line" data-do="home">Done</button>
+      <button class="btn btn--line" data-do="print">Print this</button>
+    </div>
+    <p class="support-line home-only">The app is free for every family. If it helped, you can <a href="support.html">leave a tip</a>. Tips never change what you get.</p>
+  </div>
+</section>
+
+<!-- Sound map -->
+<section id="screen-sounds" class="screen page" data-screen hidden>
+  <div class="page-head"><h1 tabindex="-1">Sound map</h1><p id="mapText"></p>
+  <p class="key"><span class="k k--secure">Secure</span><span class="k k--practise">To practise</span><span class="k k--met">Just met</span><span class="k k--unseen">Not met yet</span></p></div>
+  <div id="mapGroups" class="isles"></div>
+  <p class="map-note">A sound turns secure after three correct reads, with at least 85% right. It is a guide for choosing practice, and your child’s teacher will know more.</p>
+</section>
+
+<!-- Monsters -->
+<section id="screen-monsters" class="screen page" data-screen hidden>
+  <div class="page-head"><h1 tabindex="-1">Monsters</h1><p id="monText"></p><div id="monBar" class="mon-bar" aria-hidden="true"><i></i></div><p id="monSay" class="mon-say" aria-live="polite"></p></div>
+  <ul id="monGrid" class="mon-grid"></ul>
+  <div id="firstWrap" class="first"><h2>First friends</h2><p>Collected before the monsters had names.</p><ul id="firstGrid" class="mon-grid"></ul></div>
+</section>
+
+<!-- Trainer -->
+<section id="screen-trainer" class="screen centre" data-screen hidden>
+  <div class="panel trainer">
+    <p id="trCount" class="rep-who"></p>
+    <div id="trCard"><div id="trMon" class="tr-mon"></div><p id="trWord" class="card-word"></p><p id="trSay" class="tr-say"></p></div>
+    <div id="trBtns" class="marks"><button class="mark mark--no" data-do="tr-no">Not yet</button><button class="mark mark--yes" data-do="tr-yes">Read it</button></div>
+    <div id="trWhy" class="tr-why" hidden><p><b></b><span></span></p><button id="trNext" class="btn" data-do="tr-next">Next</button></div>
+    <div id="trEnd" hidden><h2></h2><p>These six cover most of the marking decisions you will meet. The ‘Say it?’ button gives the official pronunciation of each alien word.</p><a class="btn btn--big" href="#home">Back to the start</a></div>
+  </div>
+</section>
+
+<!-- Grown-ups -->
+<section id="screen-guide" class="screen page" data-screen hidden>
+  <div class="sheet prose">
+    <h1 tabindex="-1">For grown-ups</h1>
+    <p>The phonics screening check is 40 words, read aloud to a teacher, near the end of Year 1. Half are real words and half are made up. It shows how well a child can turn letters into sounds, and it usually takes 4 to 9 minutes.</p>
+    <p><a class="btn" href="#trainer">Practise your marking (1 minute)</a></p>
+    <h2>Running it at home</h2>
+    <ul>
+      <li>Show one word at a time and ask your child to read it aloud. They can take as long as they need. Ten seconds is usually enough.</li>
+      <li>In a full check, encourage them but don’t say what was right or wrong. The app keeps quiet about it too.</li>
+      <li>Stop if they are struggling or have had enough. Your marks so far are kept.</li>
+    </ul>
+    <h2>What counts as read</h2>
+    <ul>
+      <li>The whole word has to be said. Sounding out first is fine, but sounds on their own don’t count.</li>
+      <li>The last attempt is the one you mark, so correcting themselves counts.</li>
+      <li>Accents and speech difficulties are not marked down. A child who always says ‘f’ for ‘th’ has read ‘thin’ correctly.</li>
+      <li>Alien words can have more than one right answer. Real words can’t.</li>
+      <li>Turning an alien word into a real one, such as ‘chair’ for ‘jair’, does not count.</li>
+    </ul>
+    <h2>The expected standard</h2>
+    <p>Children needed 31 out of 40 in 2026. It was 32 in every year before that. The government sets it after the check, so the 2027 mark comes out on Monday 28 June 2027. In 2026, 82% of Year 1 pupils met it. Those who don’t take the check again in Year 2, and 89% have met it by then.</p>
+    <h2>Saved on this device</h2>
+    <p>Names, marks and monsters are saved in this browser and sent nowhere. Clearing your browser data deletes them, and some phones clear a site you haven’t opened for a while. Keep a backup file if you want to be safe or move to another device.</p>
+    <p id="storeWarn" class="warn" hidden>This browser is blocking storage, so nothing will be kept after you close the page.</p>
+    <ul id="guideReaders" class="people"></ul>
+    <p class="file-row"><button class="btn btn--line" data-do="backup">Save a backup file</button><label class="btn btn--line">Restore a backup<input type="file" id="restoreFile" accept=".json,application/json"></label></p>
+    <p id="backupMsg" role="status"></p>
+    <h2>Where the words come from</h2>
+    <p>Words, order and pronunciations are from the official papers published by the Standards and Testing Agency. This is an unofficial practice tool. It is not connected with the Department for Education.</p>
+  </div>
+</section>
+</main>
+
+<!-- Dialogs -->
+<dialog id="whoDlg" aria-labelledby="whoH"><form id="whoForm" method="dialog">
+  <h2 id="whoH">Who’s reading?</h2>
+  <label class="field">First name or nickname (optional)<input id="whoName" maxlength="24" autocomplete="off"></label>
+  <fieldset><legend>Pick a buddy</legend><div id="whoBuddies" class="buddies"></div></fieldset>
+  <button class="btn btn--big" type="submit">Start</button>
+  <p class="small">The name stays on this device.</p>
+</form></dialog>
+
+<dialog id="quitDlg" aria-labelledby="quitH">
+  <h2 id="quitH">Stop here?</h2>
+  <p>Every mark so far is saved.</p>
+  <div class="stack"><button class="btn btn--big" data-do="quit-stay">Keep reading</button><button class="btn btn--line" data-do="quit-later">Take a break and carry on later</button><button class="btn btn--line" data-do="quit-end">Finish now and see the results</button><button class="link" data-do="quit-bin">Throw this one away</button></div>
+</dialog>
+
+<dialog id="secondDlg" aria-labelledby="secH">
+  <h2 id="secH">Put the word on another screen</h2>
+  <p>Your child sees only the word and its monster. The marking and pronunciation notes stay here.</p>
+  <div class="stack"><button id="castBtn" class="btn btn--big" data-do="cast">Send to a TV (Chromecast or Google TV)</button><button id="windowBtn" class="btn btn--line" data-do="window">Open a window for a second display</button></div>
+  <p id="secondMsg" role="status"></p>
+  <p class="small">Sending to a TV works in Chrome and Edge. The second window suits a laptop connected to a TV, projector or whiteboard, set to extend the display.</p>
+  <button class="link" data-close>Close</button>
+</dialog>
+
+<dialog id="soundDlg" aria-labelledby="soundTitle">
+  <h2 id="soundTitle"></h2><p id="soundText"></p><ul id="soundWords" class="sound-words"></ul>
+  <div class="stack"><button id="soundGo" class="btn btn--big">Practise this sound</button><button class="link" data-close>Close</button></div>
+</dialog>
+
 <script src="site-config.js"></script>
 <script src="consent.js"></script>
 <script src="kofi.js"></script>
 <script src="data.js"></script>
+<script src="sounds.js"></script>
+<script src="monsters.js"></script>
+<script src="world.js"></script>
+<script src="store.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

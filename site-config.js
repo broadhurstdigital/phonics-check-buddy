@@ -14,7 +14,16 @@
     clarityProjectId: '',                         // Microsoft Clarity; empty = never loads
     kofiAccount: 'martinbroadhurst',
     kofiButtonId: 'C7W123L95Q',
-    orgName: 'Broadhurst Digital Limited'
+    orgName: 'Broadhurst Digital Limited',
+
+    // The check itself. Update every October, when the next dates come out:
+    // gov.uk "phonics screening check: assessment and reporting arrangements".
+    nextCheck: { year: 2027, start: '2027-06-14', end: '2027-06-18' },
+    // Marks needed for the expected standard. 32 every year to 2025, 31 in 2026.
+    threshold: { 'default': 32, '2026': 31 },
+
+    // Class Check (schools.html).
+    schoolEmail: 'martin@broadhurst.digital'
   };
 
 })();
