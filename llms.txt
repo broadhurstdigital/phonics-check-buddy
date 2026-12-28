@@ -1,6 +1,6 @@
 # Phonics Check Buddy
 
-> Phonics Check Buddy is a free, unofficial web app that lets UK parents practise the Year 1 phonics screening check at home with their child. The child reads real and made-up ("alien") words aloud; the parent taps correct or incorrect. It uses the official Department for Education papers covering 2012–2026 (excluding cancelled 2020/2021), works with no login or download, and nothing is ever paywalled.
+> Phonics Check Buddy is a free, unofficial web app that lets UK parents practise the Year 1 phonics screening check at home with their child. The child reads real and made-up ("alien") words aloud; the parent marks each word, and the app shows which sounds to practise next. It uses the official Department for Education papers covering 2012–2026 (excluding cancelled 2020/2021), works with no login or download, and nothing is ever paywalled.
 
 Key facts:
 
@@ -8,9 +8,11 @@ Key facts:
 - **Unofficial:** made by Broadhurst Digital Limited, a UK company. It is not affiliated with the UK Department for Education or the official check.
 - **Format practised:** 40 words per check, split into two sections of 20; each section has made-up "alien" (pseudo/nonsense) words first, then real words. This mirrors the official booklet.
 - **Papers covered:** the official 2012–2026 papers (excluding 2020 and 2021, when the check was cancelled nationally due to the COVID-19 pandemic) — thirteen papers in total, transcribed verbatim from the DfE materials, with adult pronunciation hints for every alien word.
-- **Pass mark / threshold:** the expected standard has been 32 out of 40 in every year the check has run. Children who do not meet it retake in Year 2.
-- **Cost:** completely free. No accounts, no ads, no data selling. Optional donations support the app but never unlock anything, because nothing is locked.
-- **Privacy:** history, stickers and settings are stored only in the user's browser (localStorage) and never uploaded. Analytics (Google Analytics 4) load only after explicit consent.
+- **Pass mark / threshold:** 31 out of 40 in 2026, and 32 out of 40 in every year from 2012 to 2025. The 2027 threshold is due on 28 June 2027. Children who do not meet it retake in Year 2.
+- **Next check:** week of Monday 14 June 2027.
+- **For schools:** Class Check (https://phonicsscreening.co.uk/class.html) runs practice checks for a class, groups pupils by sound and prints slips for home. Pupil data stays in the browser.
+- **Cost:** free for families. No accounts, no ads, no data selling. Optional donations support the app but never unlock anything, because nothing is locked.
+- **Privacy:** names, marks, monsters and settings are stored only in the user's browser (localStorage) and never uploaded. Analytics (Google Analytics 4) load only after explicit consent.
 
 ## Practice tool
 
@@ -26,7 +28,8 @@ Key facts:
 - [Phonics screening check pass mark: what score does my child need?](https://phonicsscreening.co.uk/articles/phonics-screening-check-pass-mark.html)
 - [My child didn't pass — what happens now?](https://phonicsscreening.co.uk/articles/what-if-my-child-doesnt-pass-phonics-screening-check.html)
 - [How to help your child with phonics at home](https://phonicsscreening.co.uk/articles/how-to-help-your-child-with-phonics.html)
-- [Phonics screening check 2026: dates & free practice](https://phonicsscreening.co.uk/articles/phonics-screening-check-2026.html)
+- [Phonics screening check 2027: dates for parents](https://phonicsscreening.co.uk/articles/phonics-screening-check-2027.html)
+- [Phonics screening check 2026: threshold and results](https://phonicsscreening.co.uk/articles/phonics-screening-check-2026.html)
 
 ## Structured data
 

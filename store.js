@@ -68,18 +68,21 @@
   function fullChecks(reader) { return reader.checks.filter(function (c) { return c.mode === 'check'; }); }
 
   // A word read correctly counts towards every sound in it. A missed word
-  // counts against the sounds the adult tagged, or is shared across all of
-  // them when nobody has said which one was tricky.
+  // counts against the sounds the adult tagged. When nobody has said which one
+  // was tricky the miss is shared out, with single consonants taking less of it
+  // because they are the least likely cause.
+  function blame(g) { return /^[bcdfghjklmnpqrstvwxyz]$/.test(g) ? .25 : 1; }
   function tally(reader) {
     var t = {};
-    S.ALL.forEach(function (g) { t[g] = { hit: 0, miss: 0 }; });
+    S.ALL.forEach(function (g) { t[g] = { hit: 0, miss: 0, run: 0 }; });
     reader.checks.forEach(function (c) {
+      S.ALL.forEach(function (g) { t[g].miss /= 2; }); // older misses fade with each new run
       c.marks.forEach(function (m) {
         var ev = S.evidence(m.w), tags = (m.tricky || []).filter(function (g) { return ev.indexOf(g) >= 0; });
         ev.forEach(function (g) {
-          if (m.ok) t[g].hit += 1;
-          else if (tags.length) { if (tags.indexOf(g) >= 0) t[g].miss += 1; }
-          else t[g].miss += 1 / ev.length;
+          if (m.ok) { t[g].hit += 1; t[g].run += 1; }
+          else if (tags.length) { if (tags.indexOf(g) >= 0) { t[g].miss += 1; t[g].run = 0; } }
+          else { t[g].miss += blame(g) / ev.reduce(function (n, x) { return n + blame(x); }, 0); if (blame(g) === 1) t[g].run = 0; }
         });
       });
     });
@@ -89,7 +92,7 @@
     var n = v.hit + v.miss;
     if (!n) return 'unseen';
     var rate = v.hit / n;
-    if (v.miss > 0 && rate < 0.85) return 'practise';
+    if (v.miss > 0 && rate < 0.85 && !(v.run >= 3)) return 'practise';
     return v.hit >= 3 ? 'secure' : 'met';
   }
   // Sounds to work on, weakest first.
@@ -140,7 +143,7 @@
     restore: function (text) {
       var d = JSON.parse(text);
       if (!d || d.app !== 'phonics-check-buddy' || !d.family || !Array.isArray(d.family.kids) || !Array.isArray(d.classes)) throw new Error('not a backup');
-      var ok = function (r) { return r && typeof r.id === 'string' && Array.isArray(r.checks) && r.checks.every(function (c) { return Array.isArray(c.marks) && c.marks.every(function (m) { return typeof m.w === 'string' && /^[a-z]+$/.test(m.w); }); }); };
+      var ok = function (r) { return r && /^[a-z0-9]+$/.test(r.id) && /^[a-z]+$/.test(r.buddy) && Array.isArray(r.checks) && r.checks.every(function (c) { return Array.isArray(c.marks) && c.marks.every(function (m) { return typeof m.w === 'string' && /^[a-z]+$/.test(m.w); }); }); };
       if (!d.family.kids.every(ok) || !d.classes.every(function (c) { return Array.isArray(c.pupils) && c.pupils.every(ok); })) throw new Error('damaged');
       family = d.family; saveFamily(); write(CLASSES, d.classes);
     },

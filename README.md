@@ -1,110 +1,65 @@
-# Phonics Check Buddy 👾
+# Phonics Check Buddy
 
-A friendly, no-frills web app for practising the UK Year 1 Phonics Screening Check at home. A parent or carer sits with their child, shows them a word, and taps whether they read it correctly — the app handles pacing, encouragement, and scoring.
+Practice for the Year 1 phonics screening check, at home and in school. A child reads words aloud; an adult marks them; the app shows which sounds to practise next.
 
-**Canonical site:** https://phonicsscreening.co.uk (the single source of truth for the
-domain is `site-config.js` → `siteUrl`, mirrored in every hardcoded `<link rel="canonical">`,
-`og:url`, `sitemap.xml`, `robots.txt`, `llms.txt`, `entitymap.json` and JSON-LD `url`).
+Live at https://phonicsscreening.co.uk. The domain is set in `site-config.js` and repeated in each page's canonical link, `sitemap.xml`, `robots.txt`, `llms.txt` and `entitymap.json`.
 
 ## What it does
 
-- **Practice mode** — 8 warm-up words (4 real, 4 pseudo/"monster" words) to get familiar with the format.
-- **The Big Check** — a full 40-word mock screening check, split into two sections of 20 words each (pseudo-words first, then real words per section), matching the official booklet order.
-- **Paper year selector** — choose which official paper to practise (2026 · 2025 · 2024 · 2023 · 2022 · 2019 · 2018 · 2017 · 2016 · 2015 · 2014 · 2013 · 2012 — no 2020/2021 papers exist, the check was cancelled nationally those two years for COVID-19). Both Practice and The Big Check use the selected year's words; the choice is remembered between visits.
-- Word content and pronunciation hints are transcribed from the official DfE screening check materials for **thirteen papers, 2012–2026** (excluding cancelled 2020/2021), including adult-facing hints for how to sound out each pseudo-word.
-- **"For grown-ups" guide** — a plain-language screen explaining how the check works, what counts as correct, the pass mark, and common marking mistakes to avoid.
-- **Monster word illustrations** — 10 cute creatures, rendered as inline SVG (no image assets), used to visually distinguish made-up "alien" words from real words.
-- **Monster sticker book** — completing The Big Check earns a random monster friend (a perfect 40/40 earns a bonus second one). The collection is shown on the home screen and is kept safe even if history is cleared. Practice runs don't earn stickers, keeping The Big Check special.
-- One-tap **correct / incorrect** marking per word, with an **undo** button for mis-taps (plus keyboard shortcuts on desktop: →/c = correct, ←/x = wrong, u = undo).
-- Chime sound effects (via the Web Audio API) on correct/incorrect answers, with a mute toggle.
-- **Results screen** showing the score, the newly earned monster friend, a real-word vs. pseudo-word breakdown, a note on the typical pass mark (~32/40), and a list of words to practise again.
-- **History** of past attempts saved locally in the browser (`localStorage`) — no account or server required. Each entry records the paper year.
-- **Deep links into practice** — the app understands `?year=2024&start=check` (and
-  `start=practice`): it preselects that paper year and jumps straight to the section intro.
-  Invalid params fall back to the normal home screen with no errors. The article hub uses these.
+**For families (`index.html`)**
+- Warm-up (8 words), full check (40 words in the official order) and quests (words chosen for the sounds a child finds tricky).
+- All 13 official papers from 2012 to 2026. There were none in 2020 or 2021.
+- Neutral marking during a full check. The child never sees what was right or wrong, as in the real check.
+- Undo at any point, including the last word. Pause, resume after a refresh, or stop early and keep the marks.
+- Results by sound. Tapping the tricky part of a missed word feeds the sound map.
+- Several readers on one device, each with their own monsters and history.
+- A second screen (`screen.html`) that shows the child only the word, in another window or on a TV.
+- A short marking trainer for adults, a printable report, and offline use once installed.
 
-## Monetisation, analytics & content (v3)
+**For schools (`class.html`, sold on `schools.html`)**
+- A register, a sound heatmap, teaching groups, board mode, printed slips for home, CSV export, backup and restore.
+- `class.html?demo=1` opens an example class. The names and marks are made up.
+- Nothing is locked. The price on `schools.html` is a statement of intent; there is no payment code.
 
-### Consent-first analytics (GDPR / Google Consent Mode v2)
-- `consent.js` sets Consent Mode defaults to **denied** for all storage on every page (this only
-  writes to an in-memory `dataLayer` array — **no network request**).
-- On first visit a small, non-blocking consent bar appears with **equal-weight** "OK" / "No thanks"
-  buttons and a link to `/privacy.html`. The choice is stored in `localStorage` under
-  `pcb_consent_v1` (`granted` | `denied`) and never nags again once answered.
-- **Google Analytics 4 (gtag.js) is injected only after consent is granted** — never before. If
-  `gaMeasurementId` is empty, GA never loads. Microsoft Clarity follows the same pattern and only
-  loads if `clarityProjectId` is non-empty **and** consent is granted (currently empty → off).
-- A **"Cookies"** link in every footer re-opens the bar so the choice is revocable.
-- Anonymous custom events (only when analytics is on, no PII, no child data beyond a score):
-  `practice_started`, `check_started`, `check_completed`, `sticker_earned`, `guide_opened`,
-  `kofi_opened`, plus automatic `page_view`.
+Everything is saved in the visitor's browser. There is no server and there are no accounts.
 
-### Ko-fi donations — NOTHING is ever gated
-- Every feature is free and ungated; donations purely support Broadhurst Digital Limited and
-  **never unlock anything**. Every donation surface says so explicitly.
-- `kofi.js` lazy-loads the official floating overlay widget after first paint. On the app it is
-  shown on home/results and **hidden during the section-intro and card/play screens** (via a
-  `body.kofi-hidden` class) so nothing distracts a child mid-check.
-- Support surfaces: home "☕ Support the app" link, results-screen support card, the grown-ups
-  guide closing paragraph, a support CTA at the end of every article, `support.html` (Ko-fi iframe
-  embed + "where the money goes"), and the footer on every page.
+## Files
 
-### SEO / AEO
-- Upgraded `<head>` on every page: descriptive titles, unique meta descriptions, canonical URLs,
-  Open Graph + Twitter cards, and `og-image.svg`.
-- JSON-LD: `WebApplication` + `Organization` + `WebSite` and an `FAQPage` on the home page;
-  `Article` + `BreadcrumbList` on every article.
-- `robots.txt` (allows all + explicitly GPTBot/ClaudeBot/PerplexityBot/Google-Extended/CCBot),
-  `sitemap.xml`, `llms.txt`, and an entity map (`entitymap.json` per the entitymap.org v1.0
-  convention + human-readable `entitymap.html`). Wikidata `sameAs` IDs were verified via the
-  Wikidata API; entities with no Wikidata match omit `sameAs`.
+| File | What it holds |
+|---|---|
+| `data.js` | Every word and pronunciation note, by paper. Copied from the official PDFs, which win any argument. |
+| `sounds.js` | Splits words into sounds and draws sound buttons. |
+| `store.js` | Readers, checks, the per-sound tally, backup. All `localStorage`, under `pcb_*`. |
+| `monsters.js`, `world.js` | Drawn characters (one per alien word) and the day-to-night scene. |
+| `app.js`, `app.css` | The family app. |
+| `screen.js` | The child's screen. Listens on BroadcastChannel or the Presentation API. |
+| `class.js`, `class.css` | Class Check. |
+| `site-config.js` | Domain, analytics id, next check dates and the threshold for each year. |
+| `consent.js` | Consent bar. Analytics load only after a yes. |
+| `sw.js`, `manifest.webmanifest` | Offline use and installing. Network first, so releases show at once. |
+| `articles/`, `article.css` | Parent guides. |
 
-### Content hub — `/articles/`
-App-styled static pages (shared `article.css` on top of `styles.css`), each with header nav,
-breadcrumb, JSON-LD, canonical, internal links and a support CTA:
-1. `phonics-screening-check-guide.html` — pillar: *What is the phonics screening check?*
-2. `phonics-screening-check-practice.html` — *Practise online, free, no sign-up* (money page)
-3. `phonics-screening-check-past-papers.html` — hub with all thirteen years' full word lists + deep links, plus the 2020/2021 cancellation note
-4. `phonics-screening-check-word-lists.html` — real vs alien words, full 2026 example list
-5. `phonics-screening-check-pass-mark.html` — the 32/40 threshold & results
-6. `what-if-my-child-doesnt-pass-phonics-screening-check.html` — the Year 2 retake, reassurance
-7. `how-to-help-your-child-with-phonics.html` — ten practical at-home tips
-8. `phonics-screening-check-2026.html` — current-year hub (check week 8–12 June 2026)
+## Links into the app
 
-All article word data is transcribed byte-for-byte from `data.js`.
+`?year=2024&start=check`, `?start=practice`, `?start=resume`, `?report=ID`. Anything invalid opens the home page.
 
-## Tech
+## Every October
 
-Plain, dependency-free HTML/CSS/JavaScript — no build step, no framework, no bundler.
+The Department for Education publishes the next check dates. Update `nextCheck` in `site-config.js`, then write next year's article. When the threshold is published in late June, add it to `threshold`, add the new paper to `data.js`, and update the pass mark guide, `llms.txt` and `entitymap.json`.
 
-- `index.html` — markup for all screens (home, for-grown-ups guide, section intro, practice/test card, results), plus SEO head, JSON-LD, guides section and footer
-- `styles.css` — all app styling (now also the consent bar, footer, guides list, support card, Ko-fi hide)
-- `data.js` — word content for every supported paper year (word lists + pronunciation hints), keyed by year, transcribed verbatim from the official DfE materials. Loaded before `app.js`.
-- `app.js` — app logic: paper-year selection, scoring, monster SVG generation, sticker book, sound effects, local storage, deep links, analytics events and Ko-fi show/hide
-- `site-config.js` — single source of truth for site constants (domain, GA4 id, Ko-fi account); loaded first on every page
-- `consent.js` — Consent Mode v2, consent bar, GA/Clarity lazy-loaders, `PCB_track` events
-- `kofi.js` — lazy Ko-fi floating widget loader with `PCB_kofiHide()` / `PCB_kofiShow()`
-- `article.css` — layout/typography for the content pages (articles, privacy, support, entitymap)
-- `privacy.html`, `support.html` — privacy/cookies policy and the support page
-- `articles/` — the eight parent guides (content hub)
-- `robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.svg`, `entitymap.json`, `entitymap.html` — SEO/AEO layer
-
-## Running locally
-
-Since there's no build step, just serve the folder statically, e.g.:
+## Run and test
 
 ```bash
-npx serve .
-# or
 python -m http.server
+node tests/sounds.test.js
 ```
 
-Then open the printed local URL in your browser.
+`tests/sounds.test.js` checks how words split into sounds against the hand-checked list.
 
-## Deployment
+## Deploy
 
-Deployed as a static site on [Vercel](https://vercel.com).
+Vercel project `phonics-check-buddy`, deployed from this folder with the CLI. It is not connected to GitHub, so commit and push before each release or the two will drift. `.vercelignore` keeps internal files off the public site.
 
-## Disclaimer
+## Licence and disclaimer
 
-This is an unofficial practice tool for family use and is not affiliated with the UK Department for Education or the official phonics screening check.
+The words come from Department for Education papers and contain public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). This is an unofficial practice tool and is not affiliated with the Department for Education.

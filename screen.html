@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7FD3E6">
+<meta name="robots" content="noindex">
+<title>Child’s screen | Phonics Check Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="tv-screen">
+<div id="world"></div>
+<main id="main">
+  <section id="tvWait" class="tv-wait"><div id="tvBuddy"></div><h1 id="tvTitle">Waiting for the first word</h1></section>
+  <section id="tvWord" hidden><div id="tvMon"></div><p id="tvText"></p></section>
+  <section id="tvCamp" class="camp" hidden><h1 id="tvCampTitle"></h1><div id="tvCampMon" class="campfire"></div></section>
+</main>
+<div class="tv-trail" id="tvTrail" hidden aria-hidden="true"><i></i><span></span></div>
+<button id="tvFull" class="btn btn--line">Full screen</button>
+<script src="site-config.js"></script>
+<script src="sounds.js"></script>
+<script src="monsters.js"></script>
+<script src="world.js"></script>
+<script src="screen.js"></script>
+</body>
+</html>

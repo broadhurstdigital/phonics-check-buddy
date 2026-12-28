@@ -1,0 +1,7 @@
+# Working files that should not be served on the website.
+CLAUDE.md
+README.md
+tests
+PAST PAPERS
+.env*
+.claude

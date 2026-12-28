@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "spec": "https://entitymap.org/v1.0",
-  "generatedAt": "2026-07-21",
+  "generatedAt": "2026-12-28",
   "site": {
     "name": "Phonics Check Buddy",
     "url": "https://phonicsscreening.co.uk/",
@@ -31,7 +31,7 @@
         {
           "chunkId": "psc-pass-mark",
           "url": "https://phonicsscreening.co.uk/articles/phonics-screening-check-pass-mark.html",
-          "text": "The “expected standard” in the phonics screening check has been 32 out of 40 in every year the check has run."
+          "text": "From 2012 to 2025 the “expected standard” was 32 out of 40 every year. In 2026 it was 31 out of 40, published by the government on 22 June 2026."
         }
       ]
     },

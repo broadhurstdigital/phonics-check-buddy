@@ -1,0 +1,16 @@
+{
+  "name": "Phonics Check Buddy",
+  "short_name": "Phonics",
+  "description": "Year 1 phonics screening check practice with the official papers.",
+  "lang": "en-GB",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDEBC2",
+  "theme_color": "#7FD3E6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22254B">
+<title>Class Check: phonics screening practice for a whole class</title>
+<meta name="description" content="Run practice phonics screening checks with a class, see which sounds each pupil needs, and get small groups with word lists. Pupil data stays on your computer.">
+<link rel="canonical" href="https://phonicsscreening.co.uk/class.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Class Check: phonics screening practice for a whole class">
+<meta property="og:description" content="Run practice checks with a class, see which sounds each pupil needs, and get small groups with word lists.">
+<meta property="og:url" content="https://phonicsscreening.co.uk/class.html">
+<meta property="og:image" content="https://phonicsscreening.co.uk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="class.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+</head>
+<body class="cc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html">Phonics Check Buddy</a>
+  <nav class="tabs" aria-label="Main"><a href="class.html" aria-current="page">Class Check</a><a href="schools.html">For schools</a><a href="index.html">For families</a></nav>
+</header>
+<main id="main">
+
+<section id="ccStart" class="cc-start" hidden>
+  <div>
+    <h1>Class Check</h1>
+    <p>Add your class and run a practice check with one pupil at a time. You get each pupil’s tricky sounds, groups who need the same teaching, and a slip to send home.</p>
+    <button class="btn btn--line" data-do="demo">Look round an example class</button>
+  </div>
+  <form id="ccForm" class="cc-card">
+    <label class="field">Class name<input id="ccName" maxlength="40" placeholder="1 Oak" required></label>
+    <label class="field">Pupils, one on each line<textarea id="ccPupils" rows="8" required></textarea></label>
+    <p class="small">First names or initials are enough. Names and marks are saved in this browser and are never sent to us, so use a computer that only school staff can open.</p>
+    <button class="btn btn--big" type="submit">Create the class</button>
+  </form>
+</section>
+
+<section id="ccRoom" hidden>
+  <p id="ccDemo" class="cc-demo" hidden><span>This is an example. The names and marks are made up.</span><button class="btn" data-do="end-demo">Set up my own class</button></p>
+  <div class="cc-head">
+    <div><h1 id="ccTitle" tabindex="-1"></h1><p id="ccSummary"></p></div>
+    <div class="cc-tools">
+      <label id="ccPickWrap" class="cc-pick">Class<select id="ccPick"></select></label>
+      <label class="cc-pick">Paper for the next check<select id="ccPaper"></select></label>
+    </div>
+  </div>
+  <div class="cc-tabs" role="tablist" aria-label="Class views">
+    <button role="tab" id="tab-pupils" aria-controls="view-pupils" data-view="pupils">Pupils</button><button role="tab" id="tab-sounds" aria-controls="view-sounds" data-view="sounds">Sounds</button><button role="tab" id="tab-groups" aria-controls="view-groups" data-view="groups">Groups</button><button role="tab" id="tab-slips" aria-controls="view-slips" data-view="slips">Slips for home</button>
+  </div>
+
+  <div id="view-pupils" role="tabpanel" aria-labelledby="tab-pupils">
+    <div class="cc-scroll"><table class="cc-table"><thead><tr><th scope="col">Pupil</th><th scope="col">Latest full check</th><th scope="col">Change</th><th scope="col">Sounds to practise</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody id="ccRows"></tbody></table></div>
+    <div class="cc-foot"><button class="btn btn--line" data-do="add">Add pupils</button><button class="btn btn--line" data-do="csv">Download as a spreadsheet (CSV)</button><button class="btn btn--line" data-do="backup">Save a backup file</button><label class="btn btn--line">Restore a backup<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="btn btn--line" data-do="new">New class</button><button class="link" data-do="delete">Delete this class</button></div>
+    <p id="ccMsg" role="status"></p>
+  </div>
+
+  <div id="view-sounds" role="tabpanel" aria-labelledby="tab-sounds" hidden>
+    <div class="cc-row"><p id="mapSay"></p><label class="check-row"><input type="checkbox" id="mapAll"> Show every sound</label></div>
+    <p class="key"><span class="k k--secure">Secure</span><span class="k k--practise">To practise</span><span class="k k--met">Just met</span><span class="k k--unseen">Not met yet</span></p>
+    <div class="cc-scroll"><table class="cc-map" id="ccMap"></table></div>
+  </div>
+
+  <div id="view-groups" role="tabpanel" aria-labelledby="tab-groups" hidden>
+    <p id="groupSay" class="cc-say"></p><div id="ccGroups" class="cc-groups"></div>
+  </div>
+
+  <div id="view-slips" role="tabpanel" aria-labelledby="tab-slips" hidden>
+    <div class="cc-row"><p class="cc-say">One slip for each pupil who has done a check, three to a page.</p><label class="check-row"><input type="checkbox" id="slipScore"> Include the score</label><button class="btn" data-do="print">Print the slips</button></div>
+    <div id="ccSlips" class="cc-slips"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="addDlg" aria-labelledby="addH"><form method="dialog" id="addForm"><h2 id="addH">Add pupils</h2><label class="field">One on each line<textarea id="addNames" rows="6"></textarea></label><div class="stack"><button class="btn btn--big" type="submit">Add</button><button class="link" type="button" data-close>Cancel</button></div></form></dialog>
+<dialog id="pupilDlg" aria-labelledby="pupH"><h2 id="pupH"></h2><ul id="pupChecks" class="past"></ul><div class="stack" id="pupActs"></div></dialog>
+<dialog id="delDlg" aria-labelledby="delH"><h2 id="delH"></h2><p id="delText"></p><div class="stack"><button class="btn btn--big" data-close>Keep it</button><button class="btn btn--line" id="delGo">Delete for good</button></div></dialog>
+<dialog id="boardDlg" class="board" aria-label="Words for the group"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="boardMon"></div><p id="boardWord"></p><div class="board-acts"><button class="btn btn--line" data-do="board-back">Back</button><button class="btn btn--line" data-do="board-sounds">Show the sounds</button><button class="btn" data-do="board-next">Next word</button></div></dialog>
+
+<footer class="foot"><p>Made by Broadhurst Digital Limited. Class Check is for practice. It is not connected with the Department for Education and does not replace the statutory check.</p><p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p><p><a href="schools.html">For schools</a> <a href="privacy.html">Privacy</a> <button type="button" class="link" data-cookies>Cookies</button></p></footer>
+<script src="site-config.js"></script>
+<script src="consent.js"></script>
+<script src="data.js"></script>
+<script src="sounds.js"></script>
+<script src="monsters.js"></script>
+<script src="store.js"></script>
+<script src="class.js"></script>
+</body>
+</html>

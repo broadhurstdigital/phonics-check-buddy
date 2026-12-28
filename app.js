@@ -37,17 +37,7 @@
   function tidy(h) { return h.replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’').replace(/ — \//g, ': /').replace(/ — /g, ', '); }
   function hintFor(w) { var b = BANK[w]; return b.t === 'real' ? REAL_HINT : tidy(b.hint) + ' Other sensible readings and regional accents count too.'; }
 
-  // The word with a dot under single letters, a line under teams and a
-  // bow joining split digraphs, as teachers draw them.
-  function soundButtons(word) {
-    var parts = SOUNDS.split(word), html = '';
-    word.split('').forEach(function (ch, i) { html += '<span class="sb-l" style="grid-column:' + (i + 1) + '">' + ch + '</span>'; });
-    parts.forEach(function (p) {
-      var a = p.at[0] + 1, z = p.at[p.at.length - 1] + 2, kind = p.g.indexOf('-') > 0 ? 'bow' : p.at.length > 1 ? 'line' : 'dot';
-      html += '<span class="sb-m sb-' + kind + '" style="grid-column:' + a + '/' + z + '"></span>';
-    });
-    return '<span class="sb" role="img" aria-label="' + word + ', sounds: ' + parts.map(function (p) { return p.g; }).join(', ') + '">' + html + '</span>';
-  }
+  var soundButtons = SOUNDS.html;
 
   /* ---------- Sound effects (synthesised, no files) ---------- */
   var actx = null;
@@ -183,6 +173,7 @@
   function renderHome() {
     var r = STORE.active(), saved = STORE.session(), checks = r ? STORE.fullChecks(r) : [], weak = r ? STORE.weakest(r, 3) : [];
     if (saved && !STORE.find(saved.reader)) { STORE.saveSession(null); saved = null; }
+    if (saved && saved.guest) saved = null; // a pupil's, carried on from Class Check
     var played = !!(r && (r.checks.length || (r.old || []).length || r.first.length));
     $('#screen-home').classList.toggle('returning', played);
     heroDraw();
@@ -271,12 +262,16 @@
       if (mode === 'check') words = year === MIX ? mixPaper() : DATA.papers[year].section1.concat(DATA.papers[year].section2).map(function (x) { return x.w; });
       else if (mode === 'warm') words = (year === MIX ? DATA.papers[DATA.years[Math.floor(Math.random() * DATA.years.length)]] : DATA.papers[year]).practice.map(function (x) { return x.w; });
       else { sounds = (opt && opt.sounds) || STORE.weakest(r, 3); words = questWords(r, sounds); }
+      // A paused run makes way for this one. Its marks are filed, not lost.
+      var old = STORE.session();
+      if (old && old.marks.length && STORE.find(old.reader)) STORE.saveReader(old.reader, function (x) { x.checks.push({ id: old.id, date: new Date().toISOString(), mode: old.mode, year: old.year, planned: old.planned, early: true, marks: old.marks }); });
+      STORE.saveSession(null); r = reader();
       this.s = { id: STORE.uid(), reader: r.id, guest: guest, mode: mode, year: mode === 'quest' ? null : year, words: words, marks: [], sounds: sounds, again: {}, planned: words.length };
       history.pushState({ run: 1 }, '', location.pathname);
       track(mode === 'check' ? 'check_started' : mode === 'warm' ? 'practice_started' : 'quest_started', { paper_year: String(year) });
       this.ready();
     },
-    resume: function () { var s = STORE.session(); if (!s) return; guest = s.guest || null; if (!guest) STORE.setActive(s.reader); this.s = s; history.pushState({ run: 1 }, '', location.pathname); this.next(); show('play'); },
+    resume: function () { var s = STORE.session(); if (!s) return; guest = s.guest || null; document.body.classList.toggle('guest', !!guest); if (!guest) STORE.setActive(s.reader); this.s = s; history.pushState({ run: 1 }, '', location.pathname); this.next(); show('play'); },
     ready: function () {
       var s = this.s, r = reader(), T = { check: ['Ready for the big check?', '40 words to read out loud. Some are real words. Some are monsters’ names.'], warm: ['Let’s warm up', '8 words to read out loud. A monster next to a word means the word is its name.'], quest: ['Sound quest', 'Today’s sounds: ' + (s.sounds || []).map(SOUNDS.label).join(', ') + '. Read the words to find the hiding monsters.'] }[s.mode];
       $('#readyTitle').textContent = T[0]; $('#readyText').textContent = T[1];
@@ -403,6 +398,7 @@
     function part(t) { var a = check.marks.filter(function (m) { return (t === 'real') === (m.t === 'real'); }); return [a.filter(function (m) { return m.ok; }).length, a.length]; }
     var real = part('real'), alien = part('alien'), miss = check.marks.filter(function (m) { return !m.ok; });
     Camp.check = check;
+    $('[data-do="home"]', $('#screen-report')).textContent = guest ? 'Back to the class' : 'Done';
     $('#repWho').textContent = nameOr(r, 'Your reader') + ', ' + day(check.date);
     $('#repScore').innerHTML = ok + '<small> of ' + (full ? 40 : n) + '</small>';
     var note = '';
@@ -419,7 +415,7 @@
       return '<li><div class="miss-word">' + soundButtons(m.w) + (m.t === 'real' ? '' : MON.svg(m.w)) + '</div><div class="miss-tags" role="group" aria-label="Which part of ' + m.w + ' was tricky?">' + ev.map(function (g) { return '<button data-tag="' + g + '" data-i="' + check.marks.indexOf(m) + '" aria-pressed="' + ((m.tricky || []).indexOf(g) >= 0) + '">' + SOUNDS.label(g) + '</button>'; }).join('') + '</div>' + (m.t === 'real' ? '' : '<p>' + esc(tidy(BANK[m.w].hint)) + '</p>') + '</li>';
     }).join('') : '<li class="miss-none">Every word was read correctly.</li>';
     $('#missHelp').hidden = !miss.length;
-    drawNext(); show('report');
+    drawNext(); WORLD.time($('#world'), 0); show('report');
   }
   function drawNext() {
     var r = reader(), weak = STORE.weakest(r, 3);
@@ -577,7 +573,9 @@
   if (location.search) history.replaceState(null, '', location.pathname + location.hash);
   document.body.classList.toggle('guest', !!guest);
   route();
-  if (start === 'check') DO.check(); else if (start === 'practice') DO.warm(); else if (start === 'quest') DO.quest();
+  var see = q.get('report') && reader() && reader().checks.filter(function (k) { return k.id === q.get('report'); })[0];
+  if (see) renderReport(see);
+  else if (start === 'check') DO.check(); else if (start === 'practice') DO.warm(); else if (start === 'quest') DO.quest(); else if (start === 'resume' && STORE.session()) Play.resume();
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
