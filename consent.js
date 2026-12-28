@@ -42,6 +42,36 @@
     try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {}
   }
 
+  function clearAnalyticsCookies() {
+    // GA4 uses _ga plus a property-specific _ga_* cookie. Clear only those
+    // first-party cookies; no other site state (including a child's history)
+    // is touched when consent is withdrawn.
+    try {
+      document.cookie.split(';').forEach(function (item) {
+        var name = item.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+        }
+      });
+    } catch (e) {}
+  }
+
+  function disableAnalytics() {
+    var id = CFG.gaMeasurementId;
+
+    // This update is safe even when gtag.js was never fetched: at that point
+    // it only updates the in-memory dataLayer stub.
+    gtag('consent', 'update', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    if (id) window['ga-disable-' + id] = true;
+    analyticsOn = false;
+    clearAnalyticsCookies();
+  }
+
   /* --- Load analytics (ONLY ever called after consent === granted) --- */
   function enableAnalytics() {
     if (analyticsOn) return;
@@ -50,6 +80,7 @@
     // GA4
     if (id) {
       analyticsOn = true;
+      window['ga-disable-' + id] = false;
       gtag('consent', 'update', { analytics_storage: 'granted' });
 
       var s = document.createElement('script');
@@ -111,6 +142,7 @@
       } else {
         writeConsent('denied');
         hideBar();
+        disableAnalytics();
       }
     });
     return bar;
@@ -133,7 +165,7 @@
     if (stored === 'granted') {
       enableAnalytics();          // returning, consented user
     } else if (stored === 'denied') {
-      /* respect the refusal — load nothing, don't nag */
+      disableAnalytics();         // respect the refusal — load nothing, don't nag
     } else {
       showBar();                  // first visit / unanswered
     }

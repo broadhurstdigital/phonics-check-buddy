@@ -707,7 +707,7 @@
 
   function startPractice() {
     App.mode = 'practice';
-    track('practice_started', { year: App.year });
+    track('practice_started', { paper_year: String(App.year) });
     var practice = App.year === MIX_YEAR ? buildMixPaper().practice : practiceWords();
     App.sections = [practice.slice()];
     App.sectionIndex = 0;
@@ -720,7 +720,7 @@
 
   function startTest() {
     App.mode = 'test';
-    track('check_started', { year: App.year });
+    track('check_started', { paper_year: String(App.year) });
     var s1, s2;
     if (App.year === MIX_YEAR) {
       var mix = buildMixPaper();
@@ -1014,8 +1014,10 @@
     addStickers(earned);
     App.newStickers = earned;
 
-    track('check_completed', { year: App.year, score: score });
-    track('sticker_earned', { year: App.year, count: earned.length });
+    // Do not transmit a child's result. Completion and selected paper still
+    // give us the aggregate product signal needed to improve the app.
+    track('check_completed', { paper_year: String(App.year) });
+    track('sticker_earned', { paper_year: String(App.year), count: earned.length });
 
     renderResults(score, total);
     showScreen('screen-results');
