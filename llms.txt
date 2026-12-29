@@ -10,7 +10,8 @@ Key facts:
 - **Papers covered:** the official 2012–2026 papers (excluding 2020 and 2021, when the check was cancelled nationally due to the COVID-19 pandemic) — thirteen papers in total, transcribed verbatim from the DfE materials, with adult pronunciation hints for every alien word.
 - **Pass mark / threshold:** 31 out of 40 in 2026, and 32 out of 40 in every year from 2012 to 2025. The 2027 threshold is due on 28 June 2027. Children who do not meet it retake in Year 2.
 - **Next check:** week of Monday 14 June 2027.
-- **For schools:** Class Check (https://phonicsscreening.co.uk/class.html) runs practice checks for a class, groups pupils by sound and prints slips for home. Pupil data stays in the browser.
+- **Word cards:** https://phonicsscreening.co.uk/cards.html prints phonics flashcards for any sound or past paper, with real and alien words.
+- **For schools:** Class Check (https://phonicsscreening.co.uk/class.html) runs practice checks for a class, groups pupils by sound, prints slips for home and shows every class on one page. Pupil data stays in the browser.
 - **Cost:** free for families. No accounts, no ads, no data selling. Optional donations support the app but never unlock anything, because nothing is locked.
 - **Privacy:** names, marks, monsters and settings are stored only in the user's browser (localStorage) and never uploaded. Analytics (Google Analytics 4) load only after explicit consent.
 

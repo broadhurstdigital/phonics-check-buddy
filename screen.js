@@ -9,11 +9,14 @@
   var MON = window.PCB_MONSTERS, SOUNDS = window.PCB_SOUNDS, WORLD = window.PCB_WORLD;
   function $(s) { return document.querySelector(s); }
   function only(id) { ['tvWait', 'tvWord', 'tvCamp'].forEach(function (k) { $('#' + k).hidden = k !== id; }); }
-  var WORD = /^[a-z]+$/, last = '';
+  var WORD = /^[a-z]+$/, last = '', shown = '';
 
   function draw(m) {
     if (!m || JSON.stringify(m) === last) return;
     last = JSON.stringify(m);
+    var bare = m.k + ' ' + m.w + ' ' + !!m.help + ' ' + m.p + ' ' + !!m.plain, light = Number.isInteger(m.lit) ? m.lit : -1;
+    if (m.k === 'word' && bare === shown) { window.PCB_light($('#tvText'), light); return; } // same word, next sound
+    shown = bare;
     var buddy = WORD.test(m.buddy) ? m.buddy : 'splace', p = +m.p || 0;
     document.body.classList.toggle('plain', !!m.plain);
     $('#tvTrail').hidden = m.k !== 'word' || !!m.plain;

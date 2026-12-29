@@ -34,7 +34,7 @@
   <div>
     <h1>Class Check</h1>
     <p>Add your class and run a practice check with one pupil at a time. You get each pupil’s tricky sounds, groups who need the same teaching, and a slip to send home.</p>
-    <button class="btn btn--line" data-do="demo">Look round an example class</button>
+    <p class="file-row"><button class="btn btn--line" data-do="demo">Look round an example class</button> <label class="btn btn--line">Open a class file or backup<input type="file" id="openFile" accept=".json,application/json"></label></p><p id="startMsg" role="status"></p>
   </div>
   <form id="ccForm" class="cc-card">
     <label class="field">Class name<input id="ccName" maxlength="40" placeholder="1 Oak" required></label>
@@ -54,12 +54,12 @@
     </div>
   </div>
   <div class="cc-tabs" role="tablist" aria-label="Class views">
-    <button role="tab" id="tab-pupils" aria-controls="view-pupils" data-view="pupils">Pupils</button><button role="tab" id="tab-sounds" aria-controls="view-sounds" data-view="sounds">Sounds</button><button role="tab" id="tab-groups" aria-controls="view-groups" data-view="groups">Groups</button><button role="tab" id="tab-slips" aria-controls="view-slips" data-view="slips">Slips for home</button>
+    <button role="tab" id="tab-pupils" aria-controls="view-pupils" data-view="pupils">Pupils</button><button role="tab" id="tab-sounds" aria-controls="view-sounds" data-view="sounds">Sounds</button><button role="tab" id="tab-groups" aria-controls="view-groups" data-view="groups">Groups</button><button role="tab" id="tab-slips" aria-controls="view-slips" data-view="slips">Slips and certificates</button><button role="tab" id="tab-school" aria-controls="view-school" data-view="school">All classes</button>
   </div>
 
   <div id="view-pupils" role="tabpanel" aria-labelledby="tab-pupils">
     <div class="cc-scroll"><table class="cc-table"><thead><tr><th scope="col">Pupil</th><th scope="col">Latest full check</th><th scope="col">Change</th><th scope="col">Sounds to practise</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody id="ccRows"></tbody></table></div>
-    <div class="cc-foot"><button class="btn btn--line" data-do="add">Add pupils</button><button class="btn btn--line" data-do="csv">Download as a spreadsheet (CSV)</button><button class="btn btn--line" data-do="backup">Save a backup file</button><label class="btn btn--line">Restore a backup<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="btn btn--line" data-do="new">New class</button><button class="link" data-do="delete">Delete this class</button></div>
+    <div class="cc-foot"><button class="btn btn--line" data-do="add">Add pupils</button><button class="btn btn--line" data-do="csv">Download as a spreadsheet (CSV)</button><button class="btn btn--line" data-do="share">Share this class with a colleague</button><button class="btn btn--line" data-do="backup">Save a backup file</button><label class="btn btn--line">Open a class file or backup<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="btn btn--line" data-do="new">New class</button><button class="link" data-do="delete">Delete this class</button></div>
     <p id="ccMsg" role="status"></p>
   </div>
 
@@ -74,8 +74,16 @@
   </div>
 
   <div id="view-slips" role="tabpanel" aria-labelledby="tab-slips" hidden>
-    <div class="cc-row"><p class="cc-say">One slip for each pupil who has done a check, three to a page.</p><label class="check-row"><input type="checkbox" id="slipScore"> Include the score</label><button class="btn" data-do="print">Print the slips</button></div>
+    <div class="cc-row"><p id="slipSay" class="cc-say"></p><label class="cc-pick">Print<select id="slipKind"><option value="slip">Slips for home</option><option value="cert">Certificates</option></select></label><label class="check-row" id="slipScoreRow"><input type="checkbox" id="slipScore"> Include the score</label><button class="btn" data-do="print">Print these</button></div>
     <div id="ccSlips" class="cc-slips"></div>
+  </div>
+
+  <div id="view-school" role="tabpanel" aria-labelledby="tab-school" hidden>
+    <div class="cc-row"><h2 class="vh sch-title">Phonics practice checks, all classes</h2><p id="schSay" class="sch-say"></p><button class="btn" data-do="print">Print this page</button></div>
+    <p id="schKey" class="key"></p>
+    <div class="cc-scroll"><table class="cc-table cc-school"><thead><tr><th scope="col">Class</th><th scope="col">Checked</th><th scope="col">Latest practice check</th><th scope="col">Sounds most pupils need</th></tr></thead><tbody id="schRows"></tbody></table></div>
+    <h2>Within 5 marks of the standard</h2>
+    <ul id="schNear" class="sch-near"></ul>
   </div>
 </section>
 </main>
@@ -83,7 +91,7 @@
 <dialog id="addDlg" aria-labelledby="addH"><form method="dialog" id="addForm"><h2 id="addH">Add pupils</h2><label class="field">One on each line<textarea id="addNames" rows="6"></textarea></label><div class="stack"><button class="btn btn--big" type="submit">Add</button><button class="link" type="button" data-close>Cancel</button></div></form></dialog>
 <dialog id="pupilDlg" aria-labelledby="pupH"><h2 id="pupH"></h2><ul id="pupChecks" class="past"></ul><div class="stack" id="pupActs"></div></dialog>
 <dialog id="delDlg" aria-labelledby="delH"><h2 id="delH"></h2><p id="delText"></p><div class="stack"><button class="btn btn--big" data-close>Keep it</button><button class="btn btn--line" id="delGo">Delete for good</button></div></dialog>
-<dialog id="boardDlg" class="board" aria-label="Words for the group"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="boardMon"></div><p id="boardWord"></p><div class="board-acts"><button class="btn btn--line" data-do="board-back">Back</button><button class="btn btn--line" data-do="board-sounds">Show the sounds</button><button class="btn" data-do="board-next">Next word</button></div></dialog>
+<dialog id="boardDlg" class="board" aria-label="Words for the group"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="boardMon"></div><p id="boardWord"></p><div class="board-acts"><button class="btn btn--line" data-do="board-back">Back</button><button class="btn btn--line" data-do="board-sounds">Show the sounds</button><button class="btn btn--line" data-do="board-step" hidden>Light the next sound</button><button class="btn" data-do="board-next">Next word</button></div></dialog>
 
 <footer class="foot"><p>Made by Broadhurst Digital Limited. Class Check is for practice. It is not connected with the Department for Education and does not replace the statutory check.</p><p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p><p><a href="schools.html">For schools</a> <a href="privacy.html">Privacy</a> <button type="button" class="link" data-cookies>Cookies</button></p></footer>
 <script src="site-config.js"></script>
@@ -92,6 +100,8 @@
 <script src="sounds.js"></script>
 <script src="monsters.js"></script>
 <script src="store.js"></script>
+<script src="blend.js"></script>
+<script src="cert.js"></script>
 <script src="class.js"></script>
 </body>
 </html>

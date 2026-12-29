@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#CFEFF7">
+<title>Printable phonics word cards with real and alien words</title>
+<meta name="description" content="Print phonics flashcards for any sound, using real and alien words from the official Year 1 screening check papers. Sound buttons are optional. Free.">
+<link rel="canonical" href="https://phonicsscreening.co.uk/cards.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Printable phonics word cards with real and alien words">
+<meta property="og:description" content="Pick a sound, print the cards and cut them out. Real and alien words from the official papers.">
+<meta property="og:url" content="https://phonicsscreening.co.uk/cards.html">
+<meta property="og:image" content="https://phonicsscreening.co.uk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="class.css">
+<link rel="icon" href="icon-192.png">
+</head>
+<body class="cc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html">Phonics Check Buddy</a>
+  <nav class="tabs" aria-label="Main"><a href="index.html">Play</a><a href="cards.html" aria-current="page">Word cards</a><a href="schools.html">For schools</a></nav>
+</header>
+<main id="main">
+  <div class="cd-head"><h1>Phonics word cards to print</h1><p>Pick the sounds you are working on. The words come from the official phonics screening check papers, 2012 to 2026.</p></div>
+  <div class="cd">
+    <form class="cd-pick" onsubmit="return false">
+      <div id="cdSounds"></div>
+      <label class="field">Or print every word in one paper<select id="cdPaper"></select></label>
+    </form>
+    <section class="cd-out" aria-label="Your cards">
+      <div class="cd-opts">
+        <label class="cc-pick">Words<select id="cdKind"><option value="all">Real and alien</option><option value="real">Real only</option><option value="alien">Alien only</option></select></label>
+        <label class="cc-pick">Size<select id="cdSize"><option value="8">8 to a page</option><option value="18">18 to a page</option><option value="2">2 to a page</option></select></label>
+        <label class="check-row"><input type="checkbox" id="cdDots"> Sound buttons</label>
+        <label class="check-row"><input type="checkbox" id="cdMon" checked> Monsters</label>
+        <button class="btn" id="cdPrint" type="button">Print the cards</button>
+      </div>
+      <p id="cdSay" role="status"></p>
+      <div id="cdPages" class="cd-pages"></div>
+    </section>
+  </div>
+  <section class="sch-sec cd-use"><h2>Ways to use them</h2><dl>
+    <dt>Real or alien?</dt><dd>Print without the monsters. Your child reads each card, then decides which pile it goes in.</dd>
+    <dt>Monster hunt</dt><dd>Hide the cards around a room. Each one has to be read before it can be kept.</dd>
+    <dt>Two in a row</dt><dd>Print the page twice, lay the cards face down and look for pairs. Read both cards each time you turn them over.</dd>
+  </dl></section>
+</main>
+<footer class="foot"><p>Made by Broadhurst Digital Limited. An unofficial practice tool, not connected with the Department for Education.</p><p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p><p><a href="index.html">Practise online</a> <a href="schools.html">For schools</a> <a href="privacy.html">Privacy</a> <button type="button" class="link" data-cookies>Cookies</button></p></footer>
+<script src="site-config.js"></script>
+<script src="consent.js"></script>
+<script src="data.js"></script>
+<script src="sounds.js"></script>
+<script src="monsters.js"></script>
+<script src="cards.js"></script>
+</body>
+</html>

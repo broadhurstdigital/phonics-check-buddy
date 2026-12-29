@@ -121,6 +121,12 @@
   <div class="ground">
     <p id="countdown" class="countdown" hidden></p>
 
+    <section id="trailBlock" class="block" hidden>
+      <h2>The trail to check week</h2>
+      <p id="trailText" class="sub"></p>
+      <ol id="trailStones" class="stones"></ol>
+    </section>
+
     <section id="pastChecks" class="block" hidden>
       <h2>Checks so far</h2>
       <ul id="pastList" class="past"></ul>
@@ -162,6 +168,7 @@
         <li><a href="articles/how-to-help-your-child-with-phonics.html">How to help at home</a></li>
         <li><a href="articles/what-if-my-child-doesnt-pass-phonics-screening-check.html">If your child doesn’t pass</a></li>
         <li><a href="articles/phonics-screening-check-past-papers.html">Past papers from 2012 to 2026</a></li>
+        <li><a href="cards.html">Word cards to print</a></li>
         <li><a href="articles/phonics-screening-check-word-lists.html">Real and alien word lists</a></li>
         <li><a href="articles/phonics-screening-check-practice.html">How to practise online</a></li>
       </ul>
@@ -214,7 +221,8 @@
       <button class="side" data-do="hint">Say it?</button>
     </div>
     <div id="helpBar" class="marks" hidden>
-      <p class="help-text">Say each sound together, then the whole word.</p>
+      <p class="help-text">Slide a finger under the word. Say each sound together, then the whole word.</p>
+      <button id="helpStep" class="btn btn--big btn--line" data-do="help-step">First sound</button>
       <button id="helpNext" class="btn btn--big" data-do="helped">Next word</button>
     </div>
   </div>
@@ -253,13 +261,14 @@
     <p id="repGap"></p>
     <h2>Sounds to practise next</h2>
     <div id="repNext" class="rep-next"></div>
-    <button id="repQuest" class="btn btn--big" data-do="quest">Start a sound quest</button>
+    <button id="repQuest" class="btn btn--big" data-do="quest">Start a sound quest</button> <a id="repCards" class="btn btn--big btn--line" href="cards.html">Print word cards</a>
     <h2>Words to look at again</h2>
     <p id="missHelp">Tap the part that was tricky. The practice list above changes as you do.</p>
     <ul id="repMiss" class="miss"></ul>
     <div class="rep-foot">
       <button class="btn btn--line" data-do="home">Done</button>
       <button class="btn btn--line" data-do="print">Print this</button>
+      <button class="btn btn--line" data-do="cert">Print a certificate</button>
     </div>
     <p class="support-line home-only">The app is free for every family. If it helped, you can <a href="support.html">leave a tip</a>. Tips never change what you get.</p>
   </div>
@@ -325,6 +334,8 @@
 </section>
 </main>
 
+<div id="certSheet"></div>
+
 <!-- Dialogs -->
 <dialog id="whoDlg" aria-labelledby="whoH"><form id="whoForm" method="dialog">
   <h2 id="whoH">Who’s reading?</h2>
@@ -350,8 +361,8 @@
 </dialog>
 
 <dialog id="soundDlg" aria-labelledby="soundTitle">
-  <h2 id="soundTitle"></h2><p id="soundText"></p><ul id="soundWords" class="sound-words"></ul>
-  <div class="stack"><button id="soundGo" class="btn btn--big">Practise this sound</button><button class="link" data-close>Close</button></div>
+  <h2 id="soundTitle"></h2><p id="soundText"></p><p class="small">Slide a finger along a word to sound it out.</p><ul id="soundWords" class="sound-words"></ul>
+  <div class="stack"><button id="soundGo" class="btn btn--big">Practise this sound</button><a id="soundCards" class="btn btn--line" href="cards.html">Print word cards</a><button class="link" data-close>Close</button></div>
 </dialog>
 
 <script src="site-config.js"></script>
@@ -361,6 +372,8 @@
 <script src="sounds.js"></script>
 <script src="monsters.js"></script>
 <script src="world.js"></script>
+<script src="blend.js"></script>
+<script src="cert.js"></script>
 <script src="store.js"></script>
 <script src="app.js"></script>
 </body>

@@ -14,10 +14,18 @@ Live at https://phonicsscreening.co.uk. The domain is set in `site-config.js` an
 - Results by sound. Tapping the tricky part of a missed word feeds the sound map.
 - Several readers on one device, each with their own monsters and history.
 - A second screen (`screen.html`) that shows the child only the word, in another window or on a TV.
+- A trail of weekly stepping stones to check week. Missed weeks cost nothing. After four weeks without a full check, the home page suggests one.
+- Sounding out: slide a finger along a missed word, or step through its sounds. The second screen follows.
+- A certificate that shows words read, not the score.
 - A short marking trainer for adults, a printable report, and offline use once installed.
 
+**Word cards (`cards.html`)**
+- Printable flashcards for any sounds, one paper, or a list of words in the link (`?sounds=ur,igh`, `?paper=2026`, `?words=curl,yurp`).
+
 **For schools (`class.html`, sold on `schools.html`)**
-- A register, a sound heatmap, teaching groups, board mode, printed slips for home, CSV export, backup and restore.
+- A register, a sound heatmap, teaching groups, board mode, printed slips and certificates, CSV export, backup and restore.
+- “All classes”: every class against the standard, change since the first check, and pupils within 5 marks.
+- A class file for sharing one class. Opening it merges pupils and checks by id, so nothing is replaced.
 - `class.html?demo=1` opens an example class. The names and marks are made up.
 - Nothing is locked. The price on `schools.html` is a statement of intent; there is no payment code.
 
@@ -31,6 +39,8 @@ Everything is saved in the visitor's browser. There is no server and there are n
 | `sounds.js` | Splits words into sounds and draws sound buttons. |
 | `store.js` | Readers, checks, the per-sound tally, backup. All `localStorage`, under `pcb_*`. |
 | `monsters.js`, `world.js` | Drawn characters (one per alien word) and the day-to-night scene. |
+| `blend.js` | Lights up each sound in a word. Used by the app, the second screen and board mode. |
+| `cert.js`, `cards.js` | The certificate, and the printable word cards. |
 | `app.js`, `app.css` | The family app. |
 | `screen.js` | The child's screen. Listens on BroadcastChannel or the Presentation API. |
 | `class.js`, `class.css` | Class Check. |

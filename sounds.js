@@ -108,11 +108,12 @@
   // The word with a dot under single letters, a line under teams and a
   // bow joining split digraphs, as teachers draw them.
   function html(word) {
-    var parts = split(word), out = '';
-    word.split('').forEach(function (ch, i) { out += '<span class="sb-l" style="grid-column:' + (i + 1) + '">' + ch + '</span>'; });
-    parts.forEach(function (p) {
+    var parts = split(word), out = '', owner = [];
+    parts.forEach(function (p, n) { p.at.forEach(function (i) { owner[i] = n; }); });
+    word.split('').forEach(function (ch, i) { out += '<span class="sb-l" data-p="' + owner[i] + '" style="grid-column:' + (i + 1) + '">' + ch + '</span>'; });
+    parts.forEach(function (p, n) {
       var a = p.at[0] + 1, z = p.at[p.at.length - 1] + 2, kind = p.g.indexOf('-') > 0 ? 'bow' : p.at.length > 1 ? 'line' : 'dot';
-      out += '<span class="sb-m sb-' + kind + '" style="grid-column:' + a + '/' + z + '"></span>';
+      out += '<span class="sb-m sb-' + kind + '" data-p="' + n + '" style="grid-column:' + a + '/' + z + '"></span>';
     });
     return '<span class="sb" role="img" aria-label="' + word + ', sounds: ' + parts.map(function (p) { return p.g; }).join(', ') + '">' + out + '</span>';
   }

@@ -58,7 +58,8 @@
     step: function () { tone([392, 523.25], .07, 'triangle', .1); },
     yes: function () { tone([523.25, 659.25, 783.99], .09); },
     party: function () { tone([392, 523.25, 659.25, 783.99, 1046.5], .12, 'triangle'); },
-    boing: function () { tone([330, 494], .06, 'triangle', .08); }
+    boing: function () { tone([330, 494], .06, 'triangle', .08); },
+    sound: function (n) { tone([[392, 440, 494, 523.25, 587.33, 659.25, 698.46, 783.99][n % 8]], 0, 'triangle', .09); }
   };
 
   /* ---------- The child's own screen ---------- */
@@ -181,14 +182,17 @@
 
     var act = [];
     if (saved) act.push(['resume', 'Carry on', 'Word ' + (saved.marks.length + 1) + ' of ' + saved.words.length + (saved.mode === 'check' ? ', ' + paperName(saved.year) : '')]);
+    var due = checkDue(checks);
     if (played) {
       $('#heroTitle').textContent = 'Hello' + (r.name ? ', ' + r.name : '') + '!';
       var hid = STORE.hiding(r).length;
       $('#heroText').textContent = weak.length
         ? 'The sounds to work on are ' + weak.map(SOUNDS.label).join(', ') + '.' + (hid ? ' ' + plural(hid, 'monster is', 'monsters are') + ' still hiding behind them.' : '')
         : checks.length ? 'No sounds stand out as tricky. Try another paper.' : 'The warm-up is done. The full check has 40 words and takes a few minutes.';
-      if (weak.length) act.push(['quest', 'Go on a sound quest', '10 words, picked for these sounds']);
-      act.push(['check', 'Run a full check', '40 words, ' + paperName(paperChoice(r))]);
+      var full = ['check', 'Run a full check', '40 words, ' + paperName(paperChoice(r))], quest = ['quest', 'Go on a sound quest', '10 words on ' + weak.map(SOUNDS.label).join(', ')];
+      if (due) { act.push(full); $('#heroText').textContent = 'The last full check was ' + plural(due, 'week') + ' ago. Another one will show what has changed.'; }
+      if (weak.length) act.push(quest);
+      if (!due) act.push(full);
       act.push(['warm', 'Warm up', '8 easier words']);
     } else {
       $('#heroTitle').textContent = 'Phonics screening check practice';
@@ -206,6 +210,7 @@
     cd.hidden = !wk;
     if (wk) cd.innerHTML = wk.days > 0 ? '<b>' + (wk.days > 20 ? plural(Math.round(wk.days / 7), 'week') : plural(wk.days, 'day')) + '</b> until check week, which starts on ' + wk.label : '<b>It’s check week.</b> Rest, breakfast and a hug beat more practice now.';
 
+    renderTrail(played ? r : null, wk);
     renderPapers(r);
     var done = $('#pastChecks'), list = checks.slice().reverse().map(function (c) { return { date: c.date, year: c.year, score: STORE.score(c), total: c.marks.length, id: c.id }; }).concat((r && r.old) || []);
     done.hidden = !list.length;
@@ -213,6 +218,36 @@
       var inner = '<span class="past-when">' + day(c.date) + '<small>' + (c.year ? esc(paperName(c.year)) : 'Full check') + '</small></span><span class="past-bar"><i style="width:' + Math.round(c.score / 40 * 100) + '%"></i></span><b>' + c.score + '<small>/' + c.total + '</small></b>';
       return c.id ? '<li><button data-report="' + esc(c.id) + '">' + inner + '</button></li>' : '<li><div>' + inner + '</div></li>';
     }).join('');
+  }
+  // Weeks since the last full check, once it is time for another. 0 if it isn't.
+  function checkDue(checks) {
+    if (!checks.length) return 0;
+    var w = Math.floor((new Date() - new Date(checks[checks.length - 1].date)) / 6048e5);
+    return w >= 4 ? w : 0;
+  }
+  function monday(d) { d = new Date(d); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }
+  // One stepping stone a week, from the first week of practice to check week.
+  // A missed week stays plain. Nothing is lost or reset.
+  function renderTrail(r, wk) {
+    var box = $('#trailBlock'), now = monday(new Date()), end = monday(SITE.nextCheck.start + 'T00:00:00');
+    box.hidden = !r || !wk || now >= end; if (box.hidden) return;
+    var days = {}, full = {}, first = now;
+    r.checks.forEach(function (c) {
+      var m = monday(c.date), k = m.toDateString(); if (m > now) return;
+      (days[k] = days[k] || {})[new Date(c.date).toDateString()] = 1; if (c.mode === 'check') full[k] = 1; if (m < first) first = m;
+    });
+    var oldest = new Date(end); oldest.setDate(oldest.getDate() - 7 * 40);
+    if (first < oldest) first = now < oldest ? now : oldest;
+    var html = '', month = -1, d = new Date(first);
+    for (; d < end; d.setDate(d.getDate() + 7)) {
+      var k = d.toDateString(), n = Math.min(3, Object.keys(days[k] || {}).length), here = +d === +now, past = d < now;
+      var label = 'Week of ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + (here || past ? ': ' + plural(n, 'day') + ' of practice' + (full[k] ? ', with a full check' : '') : '');
+      html += '<li class="stone' + (here ? ' stone--now' : past ? ' stone--past' : '') + (n ? ' stone--' + n : '') + '"' + (here ? ' aria-current="step"' : '') + '><span class="vh">' + label + '</span><span class="stone-top" aria-hidden="true">' + (here ? MON.svg(r.buddy) : full[k] ? '<b>40</b>' : '') + '</span><span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>' + (d.getMonth() !== month ? '<small aria-hidden="true">' + d.toLocaleDateString('en-GB', { month: 'short' }) + '</small>' : '') + '</li>';
+      month = d.getMonth();
+    }
+    $('#trailStones').innerHTML = html + '<li class="stone stone--end"><span class="stone-top">' + MON.svg('gloast') + '</span><small>Check week</small></li>';
+    var done = Object.keys(days[now.toDateString()] || {}).length;
+    $('#trailText').textContent = (done ? plural(done, 'day') + ' of practice this week. ' : 'No practice yet this week. ') + (done >= 3 ? 'That’s plenty. Anything more is for fun.' : 'Three short goes a week is a good aim, and a missed week costs nothing.');
   }
   function drawHow() {
     $('#howSounds').innerHTML = soundButtons('yurp') + '<span class="how-tags"><i>y</i><i class="on">ur</i><i>p</i></span>';
@@ -306,11 +341,17 @@
       $('#undo').hidden = !i; $('#hintText').textContent = hintFor(w); $('#hint').hidden = !Second.on;
       $('#helpBar').hidden = !this.helping; $('#markBar').hidden = this.helping;
       $('#coach').hidden = !(s.mode === 'warm' && i === 0 && !STORE.prefs().coached);
+      this.blend = this.helping ? PCB_blend($('#cardWord'), this.lit.bind(this)) : null; $('#helpStep').textContent = 'First sound';
       this.tell();
     },
-    tell: function () {
+    lit: function (n, total) {
+      if (n >= total) SFX.yes(); else if (n >= 0) SFX.sound(n);
+      $('#helpStep').textContent = n < 0 ? 'First sound' : n >= total ? 'Again' : n === total - 1 ? 'Whole word' : 'Next sound';
+      this.tell(n);
+    },
+    tell: function (lit) {
       var s = this.s, w = s.words[s.marks.length];
-      Second.send({ k: 'word', w: w, t: BANK[w].t, p: this.progress(), buddy: reader().buddy, plain: document.body.classList.contains('plain'), help: this.helping });
+      Second.send({ k: 'word', w: w, t: BANK[w].t, p: this.progress(), buddy: reader().buddy, plain: document.body.classList.contains('plain'), help: this.helping, lit: lit === undefined ? -1 : lit });
     },
     mark: function (ok) {
       var s = this.s; if (!s || this.busy || this.helping || $('#screen-play').hidden || $('dialog[open]')) return;
@@ -420,7 +461,7 @@
   function drawNext() {
     var r = reader(), weak = STORE.weakest(r, 3);
     $('#repNext').innerHTML = weak.length ? weak.map(function (g) { return '<div class="next-sound"><b>' + SOUNDS.label(g) + '</b><span>as in ' + SOUNDS.EXAMPLE[g] + '</span></div>'; }).join('') : '<p>Nothing stands out. Try a different paper next time.</p>';
-    $('#repQuest').hidden = !weak.length;
+    $('#repQuest').hidden = $('#repCards').hidden = !weak.length; $('#repCards').href = 'cards.html?sounds=' + weak.join(',');
   }
 
   /* ---------- Sound map ---------- */
@@ -442,6 +483,8 @@
     $('#soundTitle').textContent = SOUNDS.label(g);
     $('#soundText').textContent = (SOUNDS.skills(SOUNDS.EXAMPLE[g]).indexOf(g) >= 0 ? 'Blending: ' : 'As in ') + SOUNDS.EXAMPLE[g] + '. ' + (v.hit + v.miss ? 'Read correctly in ' + plural(v.hit, 'word') + ' so far.' : 'Not met yet.') + ' It appears in ' + plural(words.length, 'word') + ' across the official papers.';
     $('#soundWords').innerHTML = pick.map(function (w) { return '<li>' + (BANK[w].t === 'real' ? '' : MON.svg(w)) + soundButtons(w) + '</li>'; }).join('');
+    $all('#soundWords li').forEach(function (li) { PCB_blend(li, function (n, total) { if (n >= total) SFX.yes(); else if (n >= 0) SFX.sound(n); }); });
+    $('#soundCards').href = 'cards.html?sounds=' + g;
     $('#soundGo').onclick = function () { $('#soundDlg').close(); withReader(function () { Play.begin('quest', { sounds: [g] }); }); };
     openDialog('#soundDlg');
   }
@@ -508,7 +551,7 @@
     'ready-go': function () { STORE.setPref('plain', $('#plainOpt').checked); Play.save(); Play.next(); show('play'); },
     'half-go': function () { Play.s.half = true; Play.save(); Play.next(); show('play'); },
     undo: function () { Play.undo(); },
-    yes: function () { Play.mark(true); }, no: function () { Play.mark(false); }, helped: function () { Play.helped(); },
+    yes: function () { Play.mark(true); }, no: function () { Play.mark(false); }, helped: function () { Play.helped(); }, 'help-step': function () { if (Play.blend) Play.blend.step(); },
     hint: function () { $('#hint').hidden = !$('#hint').hidden; },
     quit: function () { openDialog('#quitDlg'); },
     'quit-stay': function () { $('#quitDlg').close(); },
@@ -519,6 +562,11 @@
     'camp-fix': function () { Camp.fix(); },
     home: function () { Play.leave(); },
     print: function () { window.print(); },
+    cert: function () {
+      $('#certSheet').innerHTML = window.PCB_certificate(reader(), Camp.check); document.body.classList.add('print-cert');
+      addEventListener('afterprint', function () { document.body.classList.remove('print-cert'); }, { once: true });
+      track('certificate_printed'); window.print();
+    },
     mute: function () { STORE.setPref('muted', !STORE.prefs().muted); muteUI(); SFX.boing(); },
     second: function () { $('#secondMsg').textContent = Second.on ? 'The second screen is connected.' : ''; openDialog('#secondDlg'); },
     window: function () { Second.open(); }, cast: function () { Second.cast(); },
@@ -548,7 +596,7 @@
   document.addEventListener('keydown', function (e) {
     if (!Play.s || $('#screen-play').hidden || $('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     var k = e.key.toLowerCase();
-    if (Play.helping) { if (k === 'arrowright') { e.preventDefault(); Play.helped(); } return; }
+    if (Play.helping) { if (k === 'arrowright') { e.preventDefault(); Play.helped(); } else if (k === 's') DO['help-step'](); return; }
     if (k === 'arrowright' || k === 'c') { e.preventDefault(); Play.mark(true); }
     else if (k === 'arrowleft' || k === 'x') { e.preventDefault(); Play.mark(false); }
     else if (k === 'u') Play.undo();

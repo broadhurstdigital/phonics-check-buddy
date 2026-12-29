@@ -1,7 +1,7 @@
 /* Phonics Check Buddy: sw.js. Keeps the app working without a connection.
    Always tries the network first, so a new release shows straight away. */
-var CACHE = 'pcb-v5';
-var SHELL = ['index.html', 'screen.html', 'class.html', 'styles.css', 'app.css', 'class.css', 'site-config.js', 'consent.js', 'kofi.js', 'data.js', 'sounds.js', 'monsters.js', 'world.js', 'store.js', 'app.js', 'screen.js', 'class.js', 'icon-192.png', 'manifest.webmanifest'];
+var CACHE = 'pcb-v6';
+var SHELL = ['index.html', 'screen.html', 'class.html', 'styles.css', 'app.css', 'class.css', 'site-config.js', 'consent.js', 'kofi.js', 'data.js', 'sounds.js', 'monsters.js', 'world.js', 'blend.js', 'cert.js', 'cards.html', 'cards.js', 'store.js', 'app.js', 'screen.js', 'class.js', 'icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('pcb-') === 0 && n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));

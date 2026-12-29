@@ -79,6 +79,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://phonicsscreening.co.uk/cards.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://phonicsscreening.co.uk/schools.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>

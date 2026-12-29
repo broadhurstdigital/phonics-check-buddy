@@ -115,6 +115,49 @@
     return out;
   }
 
+  /* ---- Files from elsewhere. Only known fields, in known shapes, get in. ---- */
+  var ID = /^[a-z0-9]+$/, WORD = /^[a-z]+$/;
+  function parse(text) {
+    var d = JSON.parse(text);
+    if (!d || d.app !== 'phonics-check-buddy' || !Array.isArray(d.classes)) throw new Error('not a backup');
+    return d;
+  }
+  function isReader(r) { return !!r && ID.test(r.id) && WORD.test(r.buddy) && Array.isArray(r.checks) && r.checks.every(function (c) { return !!c && ID.test(c.id) && !isNaN(new Date(c.date)) && Array.isArray(c.marks) && c.marks.every(function (m) { return !!m && typeof m.w === 'string' && WORD.test(m.w); }); }); }
+  function isRoom(c) { return !!c && ID.test(c.id) && Array.isArray(c.pupils) && c.pupils.every(isReader); }
+  function year(y) { return y === 'mix' || /^\d{4}$/.test(y) ? String(y) : null; }
+  function iso(d) { return new Date(d).toISOString(); }
+  function cleanReader(r) {
+    var out = {
+      id: r.id, name: String(r.name || '').slice(0, 30), buddy: r.buddy, met: {},
+      first: (Array.isArray(r.first) ? r.first : []).map(function (f) { return { b: f.b | 0, p: f.p | 0 }; }),
+      checks: r.checks.map(function (c) {
+        return { id: c.id, date: iso(c.date), mode: ['check', 'warm', 'quest'].indexOf(c.mode) < 0 ? 'quest' : c.mode, year: year(c.year), planned: c.planned | 0, early: !!c.early, marks: c.marks.map(function (m) {
+          var k = { w: m.w, t: m.t === 'real' ? 'real' : 'pseudo', ok: !!m.ok };
+          if (Array.isArray(m.tricky)) k.tricky = m.tricky.filter(function (g) { return S.ALL.indexOf(g) >= 0; });
+          return k;
+        }) };
+      })
+    };
+    if (Array.isArray(r.old)) out.old = r.old.filter(function (o) { return o && !isNaN(new Date(o.date)); }).map(function (o) { return { date: iso(o.date), year: year(o.year), score: +o.score || 0, total: +o.total || 40 }; });
+    setMet(out); return out;
+  }
+  function cleanRoom(c) { var r = { id: c.id, name: String(c.name || 'Class').slice(0, 40), pupils: c.pupils.map(cleanReader) }; if (c.demo) r.demo = true; return r; }
+  function tags(c) { return c.marks.reduce(function (n, m) { return n + (m.tricky || []).length; }, 0); }
+  // Two copies of one class: every pupil and every check from both. If both
+  // hold the same check, the copy with more sounds tagged wins.
+  function mergeRoom(had, more) {
+    more.pupils.forEach(function (p) {
+      var me = had.pupils.filter(function (x) { return x.id === p.id; })[0];
+      if (!me) { had.pupils.push(p); return; }
+      p.checks.forEach(function (c) {
+        var i = me.checks.map(function (x) { return x.id; }).indexOf(c.id);
+        if (i < 0) me.checks.push(c); else if (tags(c) > tags(me.checks[i])) me.checks[i] = c;
+      });
+      me.checks.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      setMet(me);
+    });
+  }
+
   window.PCB_STORE = {
     get persistent() { return persistent; },
     uid: uid, newReader: newReader,
@@ -138,14 +181,25 @@
     prefs: function () { var p = read(PREFS, {}); if (p.muted === undefined) { try { p.muted = localStorage.getItem('pcb_muted_v1') === '1'; } catch (e) { p.muted = false; } } return p; },
     setPref: function (k, v) { var p = read(PREFS, {}); p[k] = v; write(PREFS, p); },
     session: function () { return read(SESSION, null); }, saveSession: function (s) { write(SESSION, s); },
+    // One class on its own, for a colleague. Adding it keeps what is already here.
+    classFile: function (room) { return JSON.stringify({ app: 'phonics-check-buddy', kind: 'class', saved: new Date().toISOString(), classes: [room] }, null, 1); },
+    addClassFile: function (text) {
+      var d = parse(text); if (!d.classes.length || !d.classes.every(isRoom)) throw new Error('damaged');
+      var rooms = classes(), added = d.classes.map(cleanRoom);
+      added.forEach(function (n) {
+        var had = rooms.filter(function (r) { return r.id === n.id; })[0];
+        if (had) mergeRoom(had, n); else rooms.push(n);
+      });
+      write(CLASSES, rooms); return added[0].id;
+    },
+    isClassFile: function (text) { return parse(text).kind === 'class'; },
     // One file holding every reader and class, for moving devices or safekeeping.
     backup: function () { return JSON.stringify({ app: 'phonics-check-buddy', version: 5, saved: new Date().toISOString(), family: family, classes: classes() }, null, 1); },
     restore: function (text) {
-      var d = JSON.parse(text);
-      if (!d || d.app !== 'phonics-check-buddy' || !d.family || !Array.isArray(d.family.kids) || !Array.isArray(d.classes)) throw new Error('not a backup');
-      var ok = function (r) { return r && /^[a-z0-9]+$/.test(r.id) && /^[a-z]+$/.test(r.buddy) && Array.isArray(r.checks) && r.checks.every(function (c) { return Array.isArray(c.marks) && c.marks.every(function (m) { return typeof m.w === 'string' && /^[a-z]+$/.test(m.w); }); }); };
-      if (!d.family.kids.every(ok) || !d.classes.every(function (c) { return Array.isArray(c.pupils) && c.pupils.every(ok); })) throw new Error('damaged');
-      family = d.family; saveFamily(); write(CLASSES, d.classes);
+      var d = parse(text);
+      if (!d.family || !Array.isArray(d.family.kids)) throw new Error('not a backup');
+      if (!d.family.kids.every(isReader) || !d.classes.every(isRoom)) throw new Error('damaged');
+      family = { kids: d.family.kids.map(cleanReader), active: ID.test(d.family.active) ? d.family.active : null }; saveFamily(); write(CLASSES, d.classes.map(cleanRoom));
     },
     score: score, fullChecks: fullChecks, tally: tally, status: status, weakest: weakest, hiding: hiding, refreshMet: setMet
   };
